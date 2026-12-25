@@ -12,7 +12,7 @@ import zipfile
 from pathlib import Path
 
 from benchmark import SAMPLES, prepare
-from core.analyzer import ScanCache, scan
+from core.analyzer import scan
 from core.models import Config
 
 BASE = "51eeb686348ef7f0ad2124f6d3d5a143f89a574e"
