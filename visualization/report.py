@@ -74,4 +74,9 @@ b{float:right}span{color:#ba5027}table{border-collapse:collapse;width:100%}td,th
 {% for i in d.issues %}<details><summary>{{ i.file }}:{{i.line}}　{{i.rule}} · {{i.title}}　<span>{{i.severity}}</span></summary>
 <p>{{i.detail}}</p><pre>{{i.snippet}}</pre>{{i.advice}}</details>{% else %}无命中记录。{% endfor %}
 <h2>检测条件</h2><section>函数行数 {{d.config.length}}　参数 {{d.config.params}}　嵌套 {{d.config.depth}}　复杂度 {{d.config.complexity}}，超过阈值时提示。
-<br>按每千行加权问题数 D 计算 100 / (1 + D / 100)。提示、警告、高风险的权重依次为 1、3、5。仅比较检测条件相同的项目。</section></html>"""
+<br>排除子目录名：{{d.config.exclude_dirs|join('、') or '未额外排除'}}。实际跳过 {{d.excluded_dirs|length}} 个目录。
+<br>按每千行加权问题数 D 计算 100 / (1 + D / 100)。提示、警告、高风险的权重依次为 1、3、5。
+{% if d.scoring and d.score is not none %}
+<br>同一函数的结构问题只计最高权重，所有问题均保留。原始权重 {{d.scoring.raw_weight}}，合并减去 {{d.scoring.overlap}}，计入 {{d.scoring.weight}}，D 为 {{d.scoring.density}}。
+<br>逐条计权得 {{d.scoring.original_score}} 分，合并后得 {{d.score}} 分。{% if d.scoring.partial %}部分内容未能读取，评分只覆盖已解析文件。{% endif %}
+{% endif %}仅比较检测条件相同的项目。</section></html>"""

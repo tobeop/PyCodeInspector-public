@@ -2,7 +2,7 @@ import ast
 import symtable
 
 
-def check(tree, source, report, filename):
+def check(tree, source, report, filename, *, nodes=None):
     # 编译器符号表决定名称绑定，AST 保留定义位置，二者通过作用域定位。
     root = symtable.symtable(source, filename, "exec")
     tables = {}
@@ -62,7 +62,7 @@ def check(tree, source, report, filename):
             )
         elif isinstance(stmt, ast.ImportFrom) and stmt.module in typing_modules:
             typing_names.update(a.asname or a.name for a in stmt.names)
-    for node in ast.walk(tree):
+    for node in nodes if nodes is not None else ast.walk(tree):
         if isinstance(node, ast.Assign) and isinstance(node.value, ast.Subscript):
             base = node.value.value
             typed = (

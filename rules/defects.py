@@ -9,8 +9,8 @@ def stops(stmt):
     return False
 
 
-def check(tree, report):
-    for n in ast.walk(tree):
+def check(tree, report, *, nodes=None):
+    for n in nodes if nodes is not None else ast.walk(tree):
         if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)):
             for d in n.args.defaults + n.args.kw_defaults:
                 if isinstance(

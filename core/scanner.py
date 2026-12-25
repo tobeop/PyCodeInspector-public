@@ -1,5 +1,5 @@
-import os
 import io
+import os
 import tokenize
 from pathlib import Path
 
@@ -17,7 +17,7 @@ SKIP = {
 }
 
 
-def files(path, exclude_dirs=(), *, on_exclude=None):
+def files(path, exclude_dirs=(), *, on_exclude=None, on_error=None):
     path = Path(path).expanduser()
     if path.is_symlink():
         raise ValueError("请直接选择源码路径，跳过符号链接。")
@@ -29,7 +29,10 @@ def files(path, exclude_dirs=(), *, on_exclude=None):
         return
 
     def failed(error):
-        raise error
+        if on_error is None or not error.filename:
+            raise error
+        relative = Path(error.filename).relative_to(path).as_posix()
+        on_error({"file": relative, "error": error.strerror or type(error).__name__})
 
     excluded = {name.lower() for name in exclude_dirs}
     for root, dirs, names in os.walk(path, topdown=True, onerror=failed):

@@ -1,5 +1,6 @@
 import argparse
 from pathlib import Path
+
 from core.analyzer import scan
 from core.models import Config
 from visualization.report import exports
@@ -36,6 +37,14 @@ def main():
     print(
         f"{d['project']} | 成功 {len(d['files'])} | 失败 {len(d['errors'])} | 问题 {len(d['issues'])} | 评分 {d['score']} | {out.resolve()}"
     )
+    score = d["scoring"]
+    if d["score"] is not None:
+        print(
+            f"原始权重 {score['raw_weight']} | 结构重叠减去 {score['overlap']} | "
+            f"每千行权重 {score['density']} | 逐条计权评分 {score['original_score']}"
+        )
+    if d["errors"]:
+        print("有内容未能解析，统计仅覆盖成功的文件。详情见 report.json。")
     if d["errors"] or not d["files"]:
         raise SystemExit(1)
 
