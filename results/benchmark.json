@@ -1,0 +1,900 @@
+{
+  "requests": {
+    "repo": "psf/requests",
+    "tag": "v2.32.3",
+    "commit": "0e322af87745eff34caffe4df68456ebc20d9068",
+    "files": 18,
+    "lines": 4321,
+    "functions": 240,
+    "issues": 100,
+    "mean_cc": 3.25,
+    "max_cc": 19,
+    "score": 73.47,
+    "seconds": 0.1464,
+    "by_rule": {
+      "R001": 0,
+      "R002": 66,
+      "R003": 15,
+      "R004": 6,
+      "R005": 2,
+      "R006": 11,
+      "R007": 0,
+      "R008": 0
+    },
+    "ruff": {
+      "R001": {
+        "common": 0,
+        "only_here": [],
+        "only_ruff": []
+      },
+      "R002": {
+        "common": 53,
+        "only_here": [],
+        "only_ruff": []
+      }
+    },
+    "radon_pairs": 233,
+    "radon_differences": [
+      [
+        "__init__.py",
+        58,
+        "check_compatibility",
+        5,
+        10
+      ],
+      [
+        "_internal_utils.py",
+        38,
+        "unicode_is_ascii",
+        2,
+        3
+      ],
+      [
+        "adapters.py",
+        224,
+        "__getstate__",
+        1,
+        2
+      ],
+      [
+        "cookies.py",
+        521,
+        "cookiejar_from_dict",
+        6,
+        7
+      ],
+      [
+        "help.py",
+        69,
+        "info",
+        5,
+        6
+      ],
+      [
+        "hooks.py",
+        15,
+        "default_hooks",
+        1,
+        2
+      ],
+      [
+        "models.py",
+        107,
+        "_encode_params",
+        9,
+        11
+      ],
+      [
+        "models.py",
+        137,
+        "_encode_files",
+        19,
+        21
+      ],
+      [
+        "models.py",
+        207,
+        "register_hook",
+        4,
+        6
+      ],
+      [
+        "models.py",
+        258,
+        "__init__",
+        2,
+        7
+      ],
+      [
+        "models.py",
+        382,
+        "copy",
+        1,
+        2
+      ],
+      [
+        "models.py",
+        588,
+        "prepare_auth",
+        5,
+        6
+      ],
+      [
+        "models.py",
+        711,
+        "__getstate__",
+        2,
+        3
+      ],
+      [
+        "models.py",
+        799,
+        "iter_content",
+        6,
+        7
+      ],
+      [
+        "sessions.py",
+        61,
+        "merge_setting",
+        6,
+        8
+      ],
+      [
+        "sessions.py",
+        282,
+        "rebuild_auth",
+        4,
+        5
+      ],
+      [
+        "sessions.py",
+        673,
+        "send",
+        10,
+        11
+      ],
+      [
+        "sessions.py",
+        750,
+        "merge_environment_settings",
+        7,
+        8
+      ],
+      [
+        "sessions.py",
+        799,
+        "mount",
+        2,
+        4
+      ],
+      [
+        "sessions.py",
+        810,
+        "__getstate__",
+        1,
+        2
+      ],
+      [
+        "status_codes.py",
+        109,
+        "_init",
+        4,
+        6
+      ],
+      [
+        "structures.py",
+        57,
+        "__iter__",
+        1,
+        2
+      ],
+      [
+        "structures.py",
+        63,
+        "lower_items",
+        1,
+        2
+      ],
+      [
+        "utils.py",
+        135,
+        "super_len",
+        15,
+        17
+      ],
+      [
+        "utils.py",
+        204,
+        "get_netrc_auth",
+        11,
+        13
+      ],
+      [
+        "utils.py",
+        467,
+        "dict_from_cookiejar",
+        1,
+        2
+      ],
+      [
+        "utils.py",
+        765,
+        "should_bypass_proxies",
+        15,
+        17
+      ],
+      [
+        "utils.py",
+        864,
+        "resolve_proxies",
+        4,
+        5
+      ],
+      [
+        "utils.py",
+        1045,
+        "_validate_header_part",
+        4,
+        5
+      ]
+    ]
+  },
+  "flask": {
+    "repo": "pallets/flask",
+    "tag": "3.1.0",
+    "commit": "ab8149664182b662453a563161aa89013c806dc9",
+    "files": 24,
+    "lines": 7366,
+    "functions": 369,
+    "issues": 40,
+    "mean_cc": 2.5,
+    "max_cc": 20,
+    "score": 87.63,
+    "seconds": 0.2303,
+    "by_rule": {
+      "R001": 0,
+      "R002": 2,
+      "R003": 23,
+      "R004": 6,
+      "R005": 0,
+      "R006": 9,
+      "R007": 0,
+      "R008": 0
+    },
+    "ruff": {
+      "R001": {
+        "common": 0,
+        "only_here": [],
+        "only_ruff": []
+      },
+      "R002": {
+        "common": 2,
+        "only_here": [],
+        "only_ruff": []
+      }
+    },
+    "radon_pairs": 341,
+    "radon_differences": [
+      [
+        "app.py",
+        226,
+        "__init__",
+        2,
+        3
+      ],
+      [
+        "cli.py",
+        41,
+        "find_best_app",
+        10,
+        12
+      ],
+      [
+        "cli.py",
+        120,
+        "find_app_by_string",
+        11,
+        14
+      ],
+      [
+        "cli.py",
+        468,
+        "_set_debug",
+        3,
+        4
+      ],
+      [
+        "cli.py",
+        772,
+        "show_server_banner",
+        4,
+        5
+      ],
+      [
+        "cli.py",
+        834,
+        "_validate_key",
+        9,
+        10
+      ],
+      [
+        "cli.py",
+        1007,
+        "shell_command",
+        5,
+        6
+      ],
+      [
+        "cli.py",
+        1067,
+        "routes_command",
+        9,
+        18
+      ],
+      [
+        "cli.py",
+        879,
+        "convert",
+        1,
+        2
+      ],
+      [
+        "config.py",
+        256,
+        "from_file",
+        4,
+        5
+      ],
+      [
+        "debughelpers.py",
+        107,
+        "_dump_loader_info",
+        7,
+        8
+      ],
+      [
+        "debughelpers.py",
+        28,
+        "__init__",
+        2,
+        3
+      ],
+      [
+        "debughelpers.py",
+        57,
+        "__init__",
+        2,
+        3
+      ],
+      [
+        "helpers.py",
+        345,
+        "get_flashed_messages",
+        4,
+        6
+      ],
+      [
+        "helpers.py",
+        570,
+        "get_root_path",
+        9,
+        10
+      ],
+      [
+        "logging.py",
+        31,
+        "has_level_handler",
+        4,
+        5
+      ],
+      [
+        "testing.py",
+        48,
+        "__init__",
+        12,
+        9
+      ],
+      [
+        "views.py",
+        182,
+        "dispatch_request",
+        3,
+        4
+      ],
+      [
+        "json/tag.py",
+        125,
+        "to_json",
+        1,
+        2
+      ],
+      [
+        "json/tag.py",
+        140,
+        "to_json",
+        1,
+        2
+      ],
+      [
+        "json/tag.py",
+        153,
+        "to_json",
+        1,
+        2
+      ],
+      [
+        "json/tag.py",
+        309,
+        "_untag_scan",
+        3,
+        5
+      ],
+      [
+        "sansio/app.py",
+        605,
+        "add_url_rule",
+        12,
+        13
+      ],
+      [
+        "sansio/app.py",
+        823,
+        "_find_error_handler",
+        6,
+        7
+      ],
+      [
+        "sansio/app.py",
+        932,
+        "handle_url_build_error",
+        5,
+        6
+      ],
+      [
+        "sansio/blueprints.py",
+        273,
+        "register",
+        20,
+        23
+      ],
+      [
+        "sansio/blueprints.py",
+        379,
+        "_merge_blueprint_funcs",
+        3,
+        6
+      ],
+      [
+        "sansio/scaffold.py",
+        701,
+        "_endpoint_from_view_func",
+        1,
+        2
+      ],
+      [
+        "sansio/scaffold.py",
+        709,
+        "_find_package_path",
+        8,
+        10
+      ]
+    ]
+  },
+  "click": {
+    "repo": "pallets/click",
+    "tag": "8.1.8",
+    "commit": "934813e4d421071a1b3db3973c02fe2721359a6e",
+    "files": 16,
+    "lines": 8117,
+    "functions": 512,
+    "issues": 67,
+    "mean_cc": 3.02,
+    "max_cc": 35,
+    "score": 83.28,
+    "seconds": 0.331,
+    "by_rule": {
+      "R001": 0,
+      "R002": 0,
+      "R003": 27,
+      "R004": 19,
+      "R005": 2,
+      "R006": 19,
+      "R007": 0,
+      "R008": 0
+    },
+    "ruff": {
+      "R001": {
+        "common": 0,
+        "only_here": [],
+        "only_ruff": []
+      },
+      "R002": {
+        "common": 0,
+        "only_here": [],
+        "only_ruff": []
+      }
+    },
+    "radon_pairs": 479,
+    "radon_differences": [
+      [
+        "_compat.py",
+        373,
+        "open_stream",
+        19,
+        21
+      ],
+      [
+        "_termui_impl.py",
+        401,
+        "_pipepager",
+        12,
+        15
+      ],
+      [
+        "_winconsole.py",
+        93,
+        "get_buffer",
+        1,
+        2
+      ],
+      [
+        "core.py",
+        269,
+        "__init__",
+        27,
+        28
+      ],
+      [
+        "core.py",
+        965,
+        "shell_complete",
+        4,
+        6
+      ],
+      [
+        "core.py",
+        1239,
+        "to_info_dict",
+        1,
+        2
+      ],
+      [
+        "core.py",
+        1277,
+        "collect_usage_pieces",
+        2,
+        3
+      ],
+      [
+        "core.py",
+        1445,
+        "shell_complete",
+        8,
+        10
+      ],
+      [
+        "core.py",
+        1620,
+        "format_commands",
+        7,
+        8
+      ],
+      [
+        "core.py",
+        1663,
+        "invoke",
+        6,
+        10
+      ],
+      [
+        "core.py",
+        1731,
+        "resolve_command",
+        6,
+        7
+      ],
+      [
+        "core.py",
+        1770,
+        "shell_complete",
+        1,
+        2
+      ],
+      [
+        "core.py",
+        1826,
+        "__init__",
+        3,
+        5
+      ],
+      [
+        "core.py",
+        2093,
+        "__init__",
+        16,
+        18
+      ],
+      [
+        "core.py",
+        2298,
+        "type_cast_value",
+        7,
+        9
+      ],
+      [
+        "core.py",
+        2421,
+        "get_error_hint",
+        2,
+        3
+      ],
+      [
+        "core.py",
+        2428,
+        "shell_complete",
+        4,
+        5
+      ],
+      [
+        "core.py",
+        2645,
+        "_parse_decls",
+        15,
+        16
+      ],
+      [
+        "core.py",
+        2739,
+        "get_help_record",
+        33,
+        39
+      ],
+      [
+        "core.py",
+        2875,
+        "prompt_for_value",
+        2,
+        3
+      ],
+      [
+        "core.py",
+        2936,
+        "consume_value",
+        12,
+        15
+      ],
+      [
+        "decorators.py",
+        167,
+        "command",
+        4,
+        6
+      ],
+      [
+        "decorators.py",
+        412,
+        "version_option",
+        8,
+        10
+      ],
+      [
+        "exceptions.py",
+        16,
+        "_join_param_hints",
+        3,
+        4
+      ],
+      [
+        "exceptions.py",
+        66,
+        "__init__",
+        1,
+        2
+      ],
+      [
+        "exceptions.py",
+        159,
+        "format_message",
+        11,
+        13
+      ],
+      [
+        "exceptions.py",
+        197,
+        "__str__",
+        2,
+        3
+      ],
+      [
+        "formatting.py",
+        12,
+        "measure_table",
+        3,
+        4
+      ],
+      [
+        "formatting.py",
+        283,
+        "join_options",
+        3,
+        4
+      ],
+      [
+        "parser.py",
+        51,
+        "_unpack_args",
+        9,
+        10
+      ],
+      [
+        "parser.py",
+        221,
+        "process",
+        7,
+        10
+      ],
+      [
+        "parser.py",
+        293,
+        "add_option",
+        3,
+        4
+      ],
+      [
+        "parser.py",
+        346,
+        "_process_args_for_args",
+        2,
+        3
+      ],
+      [
+        "shell_completion.py",
+        444,
+        "_is_incomplete_argument",
+        6,
+        7
+      ],
+      [
+        "shell_completion.py",
+        285,
+        "complete",
+        1,
+        2
+      ],
+      [
+        "shell_completion.py",
+        375,
+        "format_completion",
+        1,
+        2
+      ],
+      [
+        "termui.py",
+        190,
+        "confirm",
+        9,
+        11
+      ],
+      [
+        "termui.py",
+        251,
+        "echo_via_pager",
+        3,
+        5
+      ],
+      [
+        "termui.py",
+        462,
+        "style",
+        15,
+        23
+      ],
+      [
+        "testing.py",
+        45,
+        "readlines",
+        1,
+        2
+      ],
+      [
+        "testing.py",
+        48,
+        "__iter__",
+        1,
+        2
+      ],
+      [
+        "testing.py",
+        155,
+        "__repr__",
+        1,
+        2
+      ],
+      [
+        "types.py",
+        269,
+        "convert",
+        5,
+        8
+      ],
+      [
+        "types.py",
+        310,
+        "shell_complete",
+        2,
+        7
+      ],
+      [
+        "types.py",
+        449,
+        "convert",
+        8,
+        10
+      ],
+      [
+        "types.py",
+        490,
+        "_describe_range",
+        3,
+        7
+      ],
+      [
+        "types.py",
+        504,
+        "__repr__",
+        1,
+        2
+      ],
+      [
+        "types.py",
+        934,
+        "shell_complete",
+        2,
+        3
+      ],
+      [
+        "types.py",
+        967,
+        "__init__",
+        1,
+        2
+      ],
+      [
+        "types.py",
+        970,
+        "to_info_dict",
+        1,
+        2
+      ],
+      [
+        "types.py",
+        976,
+        "name",
+        1,
+        2
+      ],
+      [
+        "types.py",
+        983,
+        "convert",
+        2,
+        3
+      ],
+      [
+        "utils.py",
+        56,
+        "make_default_short_help",
+        11,
+        12
+      ],
+      [
+        "utils.py",
+        446,
+        "get_app_dir",
+        5,
+        6
+      ]
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+.venv/
+.local/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+reports/
+.idea/
+.vscode/
+.env*
+*.credentials.*
+.streamlit/secrets.toml

@@ -1,0 +1,30 @@
+import argparse
+from pathlib import Path
+from core.analyzer import scan
+from visualization.report import exports
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="PyCodeInspector · 分析本地 Python 源码"
+    )
+    parser.add_argument("path")
+    parser.add_argument("-o", "--output", default="reports")
+    args = parser.parse_args()
+    try:
+        d = scan(args.path)
+    except (OSError, ValueError) as e:
+        parser.error(str(e))
+    out = Path(args.output)
+    out.mkdir(parents=True, exist_ok=True)
+    for kind, content in exports(d).items():
+        (out / ("report." + kind)).write_bytes(content)
+    print(
+        f"{d['project']} | 成功 {len(d['files'])} | 失败 {len(d['errors'])} | 问题 {len(d['issues'])} | 评分 {d['score']} | {out.resolve()}"
+    )
+    if d["errors"] or not d["files"]:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

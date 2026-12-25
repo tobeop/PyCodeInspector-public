@@ -1,0 +1,146 @@
+{
+  "project": "examples",
+  "config": {
+    "length": 50,
+    "params": 5,
+    "depth": 4,
+    "complexity": 10,
+    "enabled": [
+      "R001",
+      "R002",
+      "R003",
+      "R004",
+      "R005",
+      "R006",
+      "R007",
+      "R008"
+    ]
+  },
+  "files": [
+    {
+      "file": "levels.py",
+      "lines": 37,
+      "classes": 0
+    },
+    {
+      "file": "orders.py",
+      "lines": 14,
+      "classes": 0
+    }
+  ],
+  "errors": [],
+  "functions": [
+    {
+      "file": "levels.py",
+      "name": "label",
+      "line": 2,
+      "length": 53,
+      "parameters": 1,
+      "depth": 1,
+      "complexity": 18
+    },
+    {
+      "file": "orders.py",
+      "name": "collect_orders",
+      "line": 4,
+      "length": 10,
+      "parameters": 6,
+      "depth": 5,
+      "complexity": 6
+    },
+    {
+      "file": "orders.py",
+      "name": "normal_total",
+      "line": 15,
+      "length": 2,
+      "parameters": 1,
+      "depth": 0,
+      "complexity": 1
+    }
+  ],
+  "issues": [
+    {
+      "file": "levels.py",
+      "line": 2,
+      "rule": "R003",
+      "title": "函数过长",
+      "severity": "警告",
+      "detail": "label 有 53 行，阈值为 50",
+      "advice": "把独立步骤提取成小函数。",
+      "snippet": "     1 | \"\"\"演示用例，观察多个连续分支与嵌套深度的区别。\"\"\"\n>    2 | def label(points):\n     3 |     if points >= 100:"
+    },
+    {
+      "file": "levels.py",
+      "line": 2,
+      "rule": "R006",
+      "title": "圈复杂度过高",
+      "severity": "警告",
+      "detail": "label 有 18 点复杂度，阈值为 10",
+      "advice": "分离分支逻辑，并为各路径补充测试。",
+      "snippet": "     1 | \"\"\"演示用例，观察多个连续分支与嵌套深度的区别。\"\"\"\n>    2 | def label(points):\n     3 |     if points >= 100:"
+    },
+    {
+      "file": "orders.py",
+      "line": 2,
+      "rule": "R002",
+      "title": "未使用导入",
+      "severity": "提示",
+      "detail": "未发现对导入名 os 的引用",
+      "advice": "检查公开导出及初始化副作用，再决定是否移除。",
+      "snippet": "     1 | \"\"\"演示用例，故意保留多种问题。\"\"\"\n>    2 | import os\n     3 |"
+    },
+    {
+      "file": "orders.py",
+      "line": 4,
+      "rule": "R004",
+      "title": "参数过多",
+      "severity": "提示",
+      "detail": "collect_orders 有 6 个参数，阈值为 5",
+      "advice": "把共同描述一个对象的参数合并。",
+      "snippet": "     3 |\n>    4 | def collect_orders(orders, user, region, minimum, status, results=[]):\n     5 |     debug = \"demo\""
+    },
+    {
+      "file": "orders.py",
+      "line": 4,
+      "rule": "R005",
+      "title": "嵌套过深",
+      "severity": "警告",
+      "detail": "collect_orders 有 5 层嵌套，阈值为 4",
+      "advice": "先处理边界情况并提前返回。",
+      "snippet": "     3 |\n>    4 | def collect_orders(orders, user, region, minimum, status, results=[]):\n     5 |     debug = \"demo\""
+    },
+    {
+      "file": "orders.py",
+      "line": 4,
+      "rule": "R007",
+      "title": "可变默认参数",
+      "severity": "高风险",
+      "detail": "默认值可能在多次调用间共享",
+      "advice": "若需要每次创建新对象，可用 None 作默认值并在函数内初始化。",
+      "snippet": "     3 |\n>    4 | def collect_orders(orders, user, region, minimum, status, results=[]):\n     5 |     debug = \"demo\""
+    },
+    {
+      "file": "orders.py",
+      "line": 5,
+      "rule": "R001",
+      "title": "未使用局部变量",
+      "severity": "提示",
+      "detail": "局部变量 debug 赋值后未读取",
+      "advice": "检查是否漏用了结果，保留必要的函数调用。",
+      "snippet": "     4 | def collect_orders(orders, user, region, minimum, status, results=[]):\n>    5 |     debug = \"demo\"\n     6 |     for order in orders:"
+    },
+    {
+      "file": "orders.py",
+      "line": 13,
+      "rule": "R008",
+      "title": "不可达代码",
+      "severity": "警告",
+      "detail": "第 12 行开始的语句已终止此路径",
+      "advice": "检查退出条件或移除不可达语句。",
+      "snippet": "    12 |     return results\n>   13 |     print(\"处理完毕\")\n    14 |"
+    }
+  ],
+  "lines": 51,
+  "score": 20.32,
+  "classes": 0
+}
