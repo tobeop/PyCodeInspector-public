@@ -1,43 +1,55 @@
 # PyCodeInspector
 
-基于 Python 抽象语法树的源代码质量检测与可视化分析系统。课程协作起始版，供小组复核、开发和测试。
+在本机检查 Python 文件或目录，按规则定位源码，查看函数结构、评分依据并导出报告。核心使用 Python 标准库 `ast`、`symtable` 和 `tokenize`，分析过程中不导入或执行被测程序。
 
-**先看效果**　打开 [演示报告](results/demo/report.html)。在线浏览仓库时请先下载 HTML 再用浏览器打开。故意设置的 8 个问题分别对应 8 条规则。
+[课程报告 PDF](docs/PyCodeInspector.pdf) · [可编辑 Word](docs/PyCodeInspector.docx) · [报告正文](docs/course-report.md) · [组长实验记录](docs/A.md) · [协作与验收](TEAM.md)
 
-**一起开发**　阅读 [四人协作指南](TEAM.md)，在个人分支实现自己的改进。实验数据与局限见 [报告草稿](docs/course-report.md)。
+![示例扫描结果，两个文件命中八条规则](docs/figures/overview.jpg)
 
-## 在 Windows 上运行
+## 启动与演示
 
-安装有 Python 3.11 的电脑可双击 `start.cmd`。第一次会在项目内创建虚拟环境并下载依赖。终端出现网址后访问 http://127.0.0.1:8501 ，用 Ctrl+C 停止。已在运行时直接打开网址即可。修改网页代码后请重启服务。
+在 Windows x64 上安装 Python 3.11 并确保 `py -3.11 --version` 可用。双击 `start.cmd`，看到网址后打开 [本机网页](http://127.0.0.1:8501)。首次启动会在项目目录创建 .venv。源码包默认联网安装，带有 .local/wheels 的离线包会从本机安装。网页仅监听 127.0.0.1，按 Ctrl+C 停止。修改程序后需重新启动。
 
-左侧输入本机源码目录或单个 .py 文件的路径，设置检查项并点击「开始分析」。打开「问题详情」选中一行查看出处，在「函数指标」查看图表和排序，在「报告导出」下载 HTML、CSV 或 JSON。默认载入 examples。网页只监听本机，读取运行程序的电脑上的文件。请勿把这个可读取本地路径的服务开放到公网。
+1. 默认载入 examples。预期为 2 个文件、51 行有效代码、3 个函数和 8 条告警。演示代码故意包含问题。
+2. 在「问题详情」将级别切换到「高风险」，查看 orders.py 第 4 行的可变默认参数。勾选表格左边的行选择框可查看其他位置。
+3. 在「函数指标」核对 label 的 53 行、嵌套深度 1、圈复杂度 18。多个同级判断不等于多层嵌套。
+4. 在「评分与导出」查看逐条计权 20.32 分和按函数合并后的 24.17 分。下载的 HTML、CSV 和 JSON 包含全部问题。HTML 和 JSON 含部分源码，分享前请先检查。
+5. 在左侧换成本机路径，点击「开始分析」。再次分析同一份源码时会显示复用数量。切换选项后，重新分析才会更新报告。
 
-**选择扫描范围**　默认包含 `tests` 和 `docs`。左侧可分别勾选「排除 tests」「排除 docs」，点击「开始分析」后生效。只匹配完整子目录名，忽略大小写，保留 `tests_extra` 和 `docs.py`。直接选中的文件或起始目录照常分析。网页列出实际跳过的目录，JSON 中的 `config.exclude_dirs` 和 `excluded_dirs` 分别记录所选条件和实际跳过的相对路径。示例目录没有这两类子目录，可用项目根目录体验筛选。
+无法启动网页时，可直接下载并打开 [离线演示报告](results/demo/report.html)。[CSV 清单](results/demo/report.csv) 和 [JSON 数据](results/demo/report.json) 来自同一次扫描。
 
-也可以在项目根目录用 PowerShell 执行以下命令。以下命令假设已经运行过启动脚本。
+## 扫描与评分约定
+
+默认跳过虚拟环境、构建目录、缓存和符号链接等，完整列表见 [扫描器](core/scanner.py)。可额外排除 tests 或 docs，忽略大小写，保留 tests_extra 和 docs.py。用户指定的起始目录或单个文件照常处理。JSON 中的 config.exclude_dirs 表示排除选项，excluded_dirs 记录实际跳过的相对目录。
+
+系统为每条提示、警告、高风险分配 1、3、5 的实验权重。R003 至 R006 同一文件同一函数起始行的结构告警只计最高权重，其他告警逐条计算。设合并后权重为 W，有效行数为 L。每千行权重 D = 1000 × W / L，实验评分为 100 / (1 + D / 100)。无有效行或无启用规则时不评分。部分解析失败时只统计成功文件。分数没有经过行业标定，比较前应核对范围、阈值与启用规则。
+
+| 检查 | 位置 | 默认行为 |
+|---|---|---|
+| R001、R002 | [名称分析](rules/names.py) | 简单局部变量和导入的引用情况 |
+| R003 至 R006 | [结构分析](rules/structure.py) | 超过 50 行、5 个具名参数、4 层嵌套、10 点复杂度时提示 |
+| R007、R008 | [缺陷模式](rules/defects.py) | 检查共享可变默认值和部分不可达代码 |
+
+## 运行测试与复现实验
+
+以下 PowerShell 命令在项目根目录执行。若还没有 .venv，请先运行一次启动脚本。命令行输出到指定目录，重复执行会覆盖其中同名报告。部分解析失败或没有成功的文件时，命令行仍写出结果并返回退出码 1。
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe main.py examples -o reports/demo
 .\.venv\Scripts\python.exe main.py . --exclude-tests --exclude-docs -o reports/filtered
+.\.venv\Scripts\python.exe validation.py
 .\.venv\Scripts\python.exe benchmark.py
+.\.venv\Scripts\python.exe experiments.py --rounds 7 -o reports/experiments.json
 ```
 
-命令行导出会覆盖目标目录的 report.html、report.json、report.csv。没有成功解析的文件或出现解析失败时退出码为 1，详情写入报告。HTML 和 JSON 含少量源码片段，分享前请先检查。benchmark.py 下载三个固定版本到 .local，检查压缩包内记录的 Git 提交号，仅提取包内 .py 文件。再次运行会更新 results/benchmark.json，包括本机耗时。
-
-可单独使用任一排除参数。复现实验请参阅 [扫描范围对照记录](docs/A.md)。
-
-## 模块与规则
-
-| 目录 | 作用 |
+| 入口 | 本轮结果与解释 |
 |---|---|
-| core | 文件扫描、AST 解析、参数及检测结果 |
-| rules/names.py | R001 未读取的简单局部赋值、R002 未引用导入，结合符号表和 AST |
-| rules/structure.py | R003 至 R006，默认超过 50 行、5 个具名参数、4 层或 10 点复杂度时报警 |
-| rules/defects.py | R007 可变默认参数、R008 同一语句块中的不可达代码 |
-| analysis、visualization | 实验评分与导出 |
-| tests、examples | 自动化验证和演示用例 |
+| Pytest | 94 项自动化测试通过，覆盖规则、扫描、评分、复用和网页 |
+| [validation.py](validation.py) | [36 个定向样例](results/cases.json) 中 1 个误报、1 个漏报。参与调试的样例不能代表实际项目准确率 |
+| [benchmark.py](benchmark.py) | [三个源码包](results/benchmark.json) 共 58 个文件、207 条告警。与 Ruff 对照行号，与 Radon 对照函数数值 |
+| [experiments.py](experiments.py) | [三仓库范围与性能](results/experiments.json) 共 189 个文件。对照 7323b8e 的七轮耗时与结果一致性 |
 
-检测器不执行被分析的程序。遇到动态导入、运行时反射、作用域遮蔽、复杂控制流时仍可能误报或漏报。不要照单删除代码。Ruff 和 Radon 只在对照实验中使用。
+validation.py 和 benchmark.py 分别重写 results/cases.json 和 results/benchmark.json。后两个仓库实验首次运行需要联网下载公开源代码，压缩包只用于读取 .py 文件。性能对照另需本仓库的完整 Git 历史和 Git 命令，代码压缩包不包含 .git。离线演示可直接使用已保存的实验结果。
 
-测试环境为 Windows、Python 3.11.4，依赖见 requirements.txt。未指定项目对外发布的许可证，小组应在公开发布前共同确定。
+当前版本对解包赋值、动态字典访问和复杂控制流仍有局限。告警需要人工复核。项目仓库是私有课程仓库，团队未指定对外发布许可证。

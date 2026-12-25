@@ -1,70 +1,52 @@
-# 四个人如何同时开发
+# 小组协作与集成验收
 
-这份起始代码由 Codex 辅助生成，已经包含八条基础规则。以下是建议认领的新任务，尚未代任何组员完成或提交。每人用自己的账号和 Git 作者信息，保留真实的开发、复现和评审记录。请按课程对 AI 辅助的要求说明使用情况。
+[私有仓库](https://github.com/tobeop/PyCodeInspector)已建好。组长阶段的成果位于 `feat/scan`，`main` 保留起始版。组员接受仓库邀请后，用本人账号和本人 Git 作者信息提交实际工作。账号和学号不写入项目源码或实验数据。
 
-## 第一轮先分四个互不依赖的任务
+## 四人分工
 
-| 负责人 | 分支 | 修改范围与目标 | 独立验收 |
-|---|---|---|---|
-| 组长 A | feat/scan | core/scanner.py、tests/test_scan.py。支持按项目选择是否排除 tests 和 docs，默认行为保持一致。负责最终合并和实验复跑 | 构造 src、tests、docs 和名字相近的 tests_extra，验证两种模式下的文件集合 |
-| B | feat/names | rules/names.py、tests/test_scope.py。处理函数内导入仅用于字符串注解、导入重名遮蔽、带类型标注的 __all__ | 用三个独立样例先验证当前行为，再补正反例，对照 Ruff 解释差异 |
-| C | feat/metrics | rules/structure.py、tests/test_complexity.py。研究 assert、条件表达式与推导式的计数，给出保留或更改当前口径的依据 | 复核 Requests 的 check_compatibility，再从 Flask 和 Click 各选一个差异函数，记录手算值和两工具结果 |
-| D | feat/report | visualization/report.py、tests/test_report.py。给离线 HTML 增加按级别和文件筛选，并显示筛选后数量 | 离线打开报告，测试空结果、中文文件名和含尖括号的源码，确认导出内容转义正常 |
+| 角色与分支 | 负责文件 | 交付与核对 |
+|---|---|---|
+| A 组长 · feat/scan | core、analysis、网页、实验与论文 | 已完成独立开发与验证，待组员交付后复测 |
+| B · feat/names | rules/names.py、tests/test_scope.py、docs/B.md | 验证本地导入仅用于字符串注解、作用域遮蔽和带类型标注的公开导出，记录修改前后行号 |
+| C · feat/metrics | tests/test_complexity.py、docs/C.md | 对照三个实际函数和四个最小样例。第一轮保留复杂度口径，若建议调整，先说明对实验数据的影响 |
+| D · feat/report | visualization/report.py、tests/test_report.py、docs/D.md | 离线 HTML 增加文件和级别筛选。验证交集、清空、无命中及转义，保留截图 |
 
-组长先协调参数接口。第一轮各人只改上表中的文件，公共入口、网页接线与最终 results 由组长统一调整。不要让所有人同时保存同一个实验结果文件。每个成员的实验说明分别写入 docs/A.md、B.md、C.md、D.md，组长按实际情况合并进课程报告。
+### 接口与预期
 
-## 组长只做一次
+- B 的名称分析仍接收 tree、source、report、filename。组长分支增加可选的 nodes 关键字以共享节点序列，合并时保留该参数。另可复核 [定向案例](results/cases.json) 33 与 34，分别涉及元组解包和动态取名。不要为通过案例而改动预期标签。
+- C 的对照数据以文件、定义行和函数名匹配。Requests 的 __init__.py 第 58 行、Flask 的 json/tag.py 第 140 行、Click 的 shell_completion.py 第 375 行可作为核查入口。
+- D 只改离线 HTML 的交互，保留 exports(data) 的 html、csv、json 三个字节输出，以及自动转义。与组长分支汇合时注意保留新的评分与扫描范围说明。演示样例从全部、仅 orders.py、仅警告、orders.py 且警告、orders.py 且高风险、levels.py 且高风险、恢复全部依次应显示 8、6、4、2、1、0、8 条。
+- 同一份报告中的截图、测试总数、评分和实验结果由组长统一更新。任务分配不代表个人实际贡献，最终按提交、评审和实测填写分工。
 
-1. 在 GitHub 建一个空仓库 PyCodeInspector。建议先选私有，避免作业在提交前公开。不要在线初始化 README，保留本地共同起点。
-2. 在本地仓库执行下方命令，把 OWNER 替换为组长的 GitHub 用户名。先检查即将推送的提交和文件。若已有远程地址或远端非空，先核实，不要强推。
-3. 在仓库 Settings → Collaborators 邀请另三人的 GitHub 账号，等对方接受。把同一个仓库链接和对应分支名发给大家。
+## 组员操作
 
-```powershell
-Set-Location -LiteralPath 'D:\Codex\PyCodeInspector'
-git status
-git log -1 --stat
-git remote add origin https://github.com/OWNER/PyCodeInspector.git
-git push -u origin main
-git switch -c feat/scan
-```
-
-## 组员分别操作
-
-以 B 为例。C、D 替换分支和文件。每人克隆一次，切勿把压缩包解压后各自建立不相干的仓库。
+首次使用时先接受邀请。以下以 B 为例，其他成员换成自己的分支和文件。若已有本地仓库，不重复克隆。先确认工作区干净，再从团队约定的 main 起点创建分支。
 
 ```powershell
-git clone https://github.com/OWNER/PyCodeInspector.git
+git clone https://github.com/tobeop/PyCodeInspector.git
 Set-Location -LiteralPath PyCodeInspector
+git switch main
+git pull --ff-only origin main
 git switch -c feat/names
 .\start.cmd
 ```
 
-首次安装后可按 Ctrl+C 停止服务，或在同目录另开 PowerShell。写出能复现问题的测试，用自己的代码修复，运行全套测试，再检查并提交。
+首次启动完成安装后，可在项目目录另开 PowerShell 运行测试。起始 main 和组长分支的测试数量不同，按所用版本记录。提交前检查暂存区，只包含自己负责的改动。
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
-git status
-git add rules/names.py tests/test_scope.py
+git status --short
+git add rules/names.py tests/test_scope.py docs/B.md
 git diff --cached
-git commit -m "处理函数内仅用于注解的导入并补充作用域测试"
+git commit -m "说明实际处理的名称检测问题和测试"
 git push -u origin feat/names
 ```
 
-提交说明要和实际工作一致。推送分支后，在 GitHub 新建 Pull Request，目标分支选 main，写清复现样例、修改原因、前后结果。请另一位组员检查，测试通过后由组长合并，建议保留实际提交历史。
+推送后向 main 发起 Pull Request，写清复现步骤、实际改动、测试结果与局限。由组长检查，未经确认不自行合并，不强推。其他成员同步已合并内容时先保存手头改动，再在个人分支执行 git fetch origin 和 git merge origin/main。参考 [GitHub Flow](https://docs.github.com/zh/get-started/using-github/github-flow)。
 
-## 同步其他人的改动
+## 组长收齐提交后复核
 
-GitHub 不会自动同步每次键盘修改。改动提交并推送后别人才能拉取。先提交或暂存本地未完成的工作，在自己的功能分支运行以下命令。
-
-```powershell
-git fetch origin
-git merge origin/main
-.\.venv\Scripts\python.exe -m pytest -q
-git push
-```
-
-出现冲突先与原作者核对，解决后再提交。新任务从更新后的 main 新建分支。最终由组长在合并后的 main 复跑测试与实验，核对姓名、学号、分工、仓库链接和纸质版。电子版和纸质版各组只交一份。
-
-若最终决定个人完成，请向老师确认分组名单能否调整，并按实际贡献填写。不要用他人的账号代交代码。
-
-参考 [GitHub Flow 官方说明](https://docs.github.com/zh/get-started/using-github/github-flow)。
+1. 核对每个 PR 的提交者、文件范围和成员说明。检查各分支是否与共享 AST 遍历、评分结构兼容。
+2. 在单独的集成工作区运行全套测试、演示、validation.py 和真实项目对照。复核每个数值变化，尤其是名称检查与圈复杂度的差异。如果组员改变检测行为，不能继续把新告警集与 7323b8e 视作完全等价。
+3. 对照离线 HTML、JSON 和 CSV 的总数，核查 ZIP 可以启动。按实测更新报告，确认成员姓名、学号、班级和实际分工。填写个人信息的版本留在仓库外。
+4. 课程要求每组提交一份电子版和一份纸质版。确认助教邮箱、纸质版交付地点及具体截止时间后，在元旦前由组长统一提交。若助教需要访问私有代码仓库，先确认接收账号或允许的源码提交方式。
