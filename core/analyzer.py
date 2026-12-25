@@ -40,10 +40,12 @@ def analyze_source(source, filename="example.py", cfg=Config()):
 def scan(path, cfg=Config(), progress=None):
     if not str(path).strip():
         raise ValueError("请指定检测目录。")
-    paths = list(files(path))
+    skipped = []
+    paths = list(files(path, cfg.exclude_dirs, on_exclude=skipped.append))
     result = dict(
-        project=Path(path).resolve().name,
+        project=Path(path).expanduser().resolve().name,
         config=asdict(cfg),
+        excluded_dirs=sorted(skipped),
         files=[],
         errors=[],
         functions=[],

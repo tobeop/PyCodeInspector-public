@@ -17,7 +17,7 @@ SKIP = {
 }
 
 
-def files(path):
+def files(path, exclude_dirs=(), *, on_exclude=None):
     path = Path(path).expanduser()
     if path.is_symlink():
         raise ValueError("请直接选择源码路径，跳过符号链接。")
@@ -31,12 +31,20 @@ def files(path):
     def failed(error):
         raise error
 
-    for root, dirs, names in os.walk(path, onerror=failed):
-        dirs[:] = sorted(
-            d
-            for d in dirs
-            if d.lower() not in SKIP and not (Path(root) / d).is_symlink()
-        )
+    excluded = {name.lower() for name in exclude_dirs}
+    for root, dirs, names in os.walk(path, topdown=True, onerror=failed):
+        # 在进入子目录前剪枝。只匹配完整目录名，不影响明确指定的扫描起点。
+        keep = []
+        for name in sorted(dirs):
+            child = Path(root) / name
+            if name.lower() in SKIP or child.is_symlink():
+                continue
+            if name.lower() in excluded:
+                if on_exclude is not None:
+                    on_exclude(child.relative_to(path).as_posix())
+                continue
+            keep.append(name)
+        dirs[:] = keep
         for name in sorted(names):
             p = Path(root) / name
             if allowed(p):

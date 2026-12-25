@@ -12,15 +12,20 @@
 
 左侧输入本机源码目录或单个 .py 文件的路径，设置检查项并点击「开始分析」。打开「问题详情」选中一行查看出处，在「函数指标」查看图表和排序，在「报告导出」下载 HTML、CSV 或 JSON。默认载入 examples。网页只监听本机，读取运行程序的电脑上的文件。请勿把这个可读取本地路径的服务开放到公网。
 
+**选择扫描范围**　默认包含 `tests` 和 `docs`。左侧可分别勾选「排除 tests」「排除 docs」，点击「开始分析」后生效。只匹配完整子目录名，忽略大小写，保留 `tests_extra` 和 `docs.py`。直接选中的文件或起始目录照常分析。网页列出实际跳过的目录，JSON 中的 `config.exclude_dirs` 和 `excluded_dirs` 分别记录所选条件和实际跳过的相对路径。示例目录没有这两类子目录，可用项目根目录体验筛选。
+
 也可以在项目根目录用 PowerShell 执行以下命令。以下命令假设已经运行过启动脚本。
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe main.py examples -o reports/demo
+.\.venv\Scripts\python.exe main.py . --exclude-tests --exclude-docs -o reports/filtered
 .\.venv\Scripts\python.exe benchmark.py
 ```
 
 命令行导出会覆盖目标目录的 report.html、report.json、report.csv。没有成功解析的文件或出现解析失败时退出码为 1，详情写入报告。HTML 和 JSON 含少量源码片段，分享前请先检查。benchmark.py 下载三个固定版本到 .local，检查压缩包内记录的 Git 提交号，仅提取包内 .py 文件。再次运行会更新 results/benchmark.json，包括本机耗时。
+
+可单独使用任一排除参数。复现实验请参阅 [扫描范围对照记录](docs/A.md)。
 
 ## 模块与规则
 

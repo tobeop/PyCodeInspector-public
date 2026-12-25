@@ -19,6 +19,7 @@ class Config:
     depth: int = 4
     complexity: int = 10
     enabled: tuple = tuple(RULES)
+    exclude_dirs: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)

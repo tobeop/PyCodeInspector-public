@@ -21,6 +21,13 @@ with st.sidebar:
     st.header("检测设置")
     st.caption("选择本机的 .py 文件或项目目录")
     path = st.text_input("源码路径", demo)
+    st.caption("扫描范围 · 仅对所选目录下的子目录生效")
+    left, right = st.columns(2)
+    skip_tests = left.checkbox("排除 tests", key="skip_tests")
+    skip_docs = right.checkbox("排除 docs", key="skip_docs")
+    excluded = tuple(
+        name for name, skip in (("tests", skip_tests), ("docs", skip_docs)) if skip
+    )
     run = st.button("开始分析", type="primary", width="stretch")
     st.divider()
     st.subheader("规则阈值")
@@ -33,7 +40,7 @@ with st.sidebar:
         enabled = tuple(
             k for k, v in RULES.items() if st.checkbox(k + " " + v[0], True)
         )
-    cfg = Config(length, params, depth, cc, enabled)
+    cfg = Config(length, params, depth, cc, enabled, exclude_dirs=excluded)
 
 st.caption("PYCODEINSPECTOR     /     PYTHON 静态分析")
 st.title("源代码质量分析")
@@ -54,12 +61,21 @@ d = st.session_state.data
 origin, old_cfg = st.session_state.origin
 if (path, cfg) != (origin, old_cfg):
     st.warning("设置已更改，下方仍为上次结果。点击「开始分析」刷新。")
-st.text(("演示样例  ·  " if origin == demo else "分析目录  ·  ") + origin)
+st.text(("演示样例  ·  " if origin == demo else "分析路径  ·  ") + origin)
+if old_cfg.exclude_dirs:
+    scope = "、".join(old_cfg.exclude_dirs)
+    st.caption(f"本次排除 {scope} 子目录，实际跳过 {len(d['excluded_dirs'])} 个。")
+    if d["excluded_dirs"]:
+        with st.expander("查看跳过的子目录"):
+            st.text("\n".join(d["excluded_dirs"]))
 if d["errors"]:
     with st.expander(f"有 {len(d['errors'])} 个文件解析失败，已排除", expanded=True):
         st.dataframe(d["errors"], hide_index=True)
 if not d["files"]:
-    st.info("没有成功解析的 Python 文件。请检查路径或源码版本。")
+    if d["excluded_dirs"] and not d["errors"]:
+        st.info("当前范围内没有 Python 文件。可取消目录排除后重新分析。")
+    else:
+        st.info("没有成功解析的 Python 文件。请检查路径或源码版本。")
     st.stop()
 
 func = pd.DataFrame(d["functions"])
@@ -77,7 +93,10 @@ for c, (label, value) in zip(
 ):
     c.metric(label, value)
 if d["lines"] < 100:
-    st.caption("样本小于 100 行，评分易受个别问题影响。演示样例故意包含缺陷。")
+    st.caption(
+        "样本小于 100 行，评分易受个别问题影响。"
+        + ("演示样例故意包含缺陷。" if origin == demo else "")
+    )
 overview, detail, metrics, download = st.tabs(
     ["分析总览", "问题详情", "函数指标", "报告导出"]
 )
@@ -235,5 +254,5 @@ with download:
         )
     st.markdown("**评分说明**")
     st.write(
-        "提示、警告和高风险分别按 1、3、5 加权。每千行加权问题数为 D，评分为 100 / (1 + D / 100)。仅在规则和阈值一致时比较。"
+        "提示、警告和高风险分别按 1、3、5 加权。每千行加权问题数为 D，评分为 100 / (1 + D / 100)。比较前请核对扫描范围、规则和阈值。"
     )
