@@ -9,8 +9,28 @@
     "issues": 100,
     "mean_cc": 3.25,
     "max_cc": 19,
-    "score": 73.47,
-    "seconds": 0.1464,
+    "score": 78.26,
+    "scoring": {
+      "counts": {
+        "提示": 72,
+        "警告": 28,
+        "高风险": 0
+      },
+      "weights": {
+        "提示": 1,
+        "警告": 3,
+        "高风险": 5
+      },
+      "raw_weight": 156,
+      "overlap": 36,
+      "weight": 120,
+      "density": 27.77,
+      "original_score": 73.47,
+      "score": 78.26,
+      "small_sample": false,
+      "partial": false
+    },
+    "seconds": 0.1123,
     "by_rule": {
       "R001": 0,
       "R002": 66,
@@ -250,8 +270,28 @@
     "issues": 40,
     "mean_cc": 2.5,
     "max_cc": 20,
-    "score": 87.63,
-    "seconds": 0.2303,
+    "score": 90.65,
+    "scoring": {
+      "counts": {
+        "提示": 8,
+        "警告": 32,
+        "高风险": 0
+      },
+      "weights": {
+        "提示": 1,
+        "警告": 3,
+        "高风险": 5
+      },
+      "raw_weight": 104,
+      "overlap": 28,
+      "weight": 76,
+      "density": 10.32,
+      "original_score": 87.63,
+      "score": 90.65,
+      "small_sample": false,
+      "partial": false
+    },
+    "seconds": 0.1817,
     "by_rule": {
       "R001": 0,
       "R002": 2,
@@ -491,8 +531,28 @@
     "issues": 67,
     "mean_cc": 3.02,
     "max_cc": 35,
-    "score": 83.28,
-    "seconds": 0.331,
+    "score": 88.74,
+    "scoring": {
+      "counts": {
+        "提示": 19,
+        "警告": 48,
+        "高风险": 0
+      },
+      "weights": {
+        "提示": 1,
+        "警告": 3,
+        "高风险": 5
+      },
+      "raw_weight": 163,
+      "overlap": 60,
+      "weight": 103,
+      "density": 12.69,
+      "original_score": 83.28,
+      "score": 88.74,
+      "small_sample": false,
+      "partial": false
+    },
+    "seconds": 0.2455,
     "by_rule": {
       "R001": 0,
       "R002": 0,

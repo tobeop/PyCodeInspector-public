@@ -7,7 +7,9 @@ import time
 import urllib.request
 import zipfile
 from pathlib import Path
+
 from radon.complexity import cc_visit
+
 from core.analyzer import scan
 
 SAMPLES = {
@@ -17,7 +19,7 @@ SAMPLES = {
 }
 
 
-def prepare(package, repo, tag, commit):
+def prepare(package, repo, tag, commit, *, full=False):
     base = Path(".local").resolve()
     base.mkdir(exist_ok=True)
     archive = base / (package + ".zip")
@@ -25,18 +27,26 @@ def prepare(package, repo, tag, commit):
         urllib.request.urlretrieve(
             f"https://codeload.github.com/{repo}/zip/refs/tags/{tag}", archive
         )
-    root = base / commit / package
+    root = base / ("scan-samples" if full else commit) / package
+    extracted = set()
     with zipfile.ZipFile(archive) as z:
         if z.comment.decode() != commit:
             raise ValueError(f"{tag} 提交与实验记录不符")
         for name in z.namelist():
             parts = name.split("/")
-            if parts[1:3] == ["src", package] and name.endswith(".py"):
-                path = root.joinpath(*parts[3:]).resolve()
+            if (full or parts[1:3] == ["src", package]) and name.endswith(".py"):
+                path = root.joinpath(*parts[1 if full else 3 :]).resolve()
                 if not path.is_relative_to(root):
                     raise ValueError(name)
                 path.parent.mkdir(exist_ok=True, parents=True)
-                path.write_bytes(z.read(name))
+                extracted.add(path)
+                content = z.read(name)
+                if path.exists() and path.read_bytes() != content:
+                    raise ValueError(f"实验缓存已被修改，请另存后移开该文件：{path}")
+                if not path.exists():
+                    path.write_bytes(content)
+    if not extracted or extracted != set(root.rglob("*.py")):
+        raise ValueError(f"实验目录中 Python 文件与固定版本不符：{root}")
     return root
 
 
@@ -103,6 +113,7 @@ def compare(root):
         mean_cc=round(sum(values) / len(values), 2),
         max_cc=max(values),
         score=d["score"],
+        scoring=d["scoring"],
         seconds=elapsed,
         by_rule={
             k: sum(i["rule"] == k for i in d["issues"]) for k in d["config"]["enabled"]
