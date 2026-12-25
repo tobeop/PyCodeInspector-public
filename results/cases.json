@@ -1,12 +1,12 @@
 {
   "counts": {
-    "TP": 16,
-    "TN": 16,
-    "FN": 2,
-    "FP": 2
+    "TP": 17,
+    "TN": 17,
+    "FN": 1,
+    "FP": 1
   },
-  "precision": 0.8888888888888888,
-  "recall": 0.8888888888888888,
+  "precision": 0.9444444444444444,
+  "recall": 0.9444444444444444,
   "cases": [
     {
       "id": 1,
@@ -319,8 +319,8 @@
       "rule": "R007",
       "label": "同名函数实际返回元组",
       "expected": false,
-      "actual": true,
-      "outcome": "FP",
+      "actual": false,
+      "outcome": "TN",
       "source": "def list(): return ()\ndef f(x=list()): return x"
     },
     {
@@ -328,8 +328,8 @@
       "rule": "R008",
       "label": "执行清理后仍必然退出",
       "expected": true,
-      "actual": false,
-      "outcome": "FN",
+      "actual": true,
+      "outcome": "TP",
       "source": "def f():\n    try: return 1\n    finally: clean()\n    work()"
     }
   ]
