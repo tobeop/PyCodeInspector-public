@@ -14,7 +14,11 @@ if not exist ".venv\Scripts\python.exe" (
 )
 ".venv\Scripts\python.exe" -c "import streamlit, plotly, pandas, jinja2, pytest, radon, ruff" 2>nul
 if errorlevel 1 (
-    ".venv\Scripts\python.exe" -m pip install -r requirements.txt
+    if exist ".local\wheels\*.whl" (
+        ".venv\Scripts\python.exe" -m pip install --no-index --find-links ".local\wheels" -r requirements.txt
+    ) else (
+        ".venv\Scripts\python.exe" -m pip install -r requirements.txt
+    )
     if errorlevel 1 goto failed
 )
 echo Open http://127.0.0.1:8501
