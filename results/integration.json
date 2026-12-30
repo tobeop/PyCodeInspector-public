@@ -1,0 +1,199 @@
+{
+  "code": "8b833a819b4910644dbd4a9c4eb9253b2a16eb7d",
+  "python": "3.11.4",
+  "dependencies": {
+    "streamlit": "1.69.0",
+    "plotly": "6.9.0",
+    "pandas": "2.3.3",
+    "jinja2": "3.1.6",
+    "pytest": "9.2.0",
+    "ruff": "0.17.8",
+    "radon": "6.0.1"
+  },
+  "pytest": {
+    "passed": 111,
+    "failed": 0,
+    "skipped": 0,
+    "by_file": {
+      "test_annotations.py": 7,
+      "test_complexity.py": 4,
+      "test_defects.py": 14,
+      "test_engine.py": 6,
+      "test_report.py": 3,
+      "test_rules.py": 49,
+      "test_scan.py": 7,
+      "test_scope.py": 10,
+      "test_scoring.py": 7,
+      "test_web.py": 4
+    },
+    "clean_env_passed": 111
+  },
+  "complexity": {
+    "python": {
+      "requests": {
+        "name": "check_compatibility",
+        "line": 58,
+        "ours": 5,
+        "radon": 10,
+        "radon_no_assert": 5,
+        "assert_lines": [
+          60,
+          70,
+          72,
+          79,
+          84
+        ],
+        "if_orelse": [
+          [
+            75,
+            80
+          ]
+        ]
+      },
+      "flask": {
+        "name": "to_json",
+        "line": 140,
+        "ours": 1,
+        "radon": 2,
+        "radon_no_assert": 2,
+        "assert_lines": [],
+        "if_orelse": []
+      },
+      "click": {
+        "name": "format_completion",
+        "line": 375,
+        "ours": 1,
+        "radon": 2,
+        "radon_no_assert": 2,
+        "assert_lines": [],
+        "if_orelse": []
+      },
+      "elif_control": {
+        "depth": 1,
+        "complexity": 3
+      }
+    },
+    "python_O": {
+      "requests": {
+        "name": "check_compatibility",
+        "line": 58,
+        "ours": 5,
+        "radon": 10,
+        "radon_no_assert": 5,
+        "assert_lines": [
+          60,
+          70,
+          72,
+          79,
+          84
+        ],
+        "if_orelse": [
+          [
+            75,
+            80
+          ]
+        ]
+      },
+      "flask": {
+        "name": "to_json",
+        "line": 140,
+        "ours": 1,
+        "radon": 2,
+        "radon_no_assert": 2,
+        "assert_lines": [],
+        "if_orelse": []
+      },
+      "click": {
+        "name": "format_completion",
+        "line": 375,
+        "ours": 1,
+        "radon": 2,
+        "radon_no_assert": 2,
+        "assert_lines": [],
+        "if_orelse": []
+      },
+      "elif_control": {
+        "depth": 1,
+        "complexity": 3
+      }
+    }
+  },
+  "R002": {
+    "sources": [
+      "def outer():\n    from pathlib import Path\n    def inner(x: 'Path'): return x\n    return inner",
+      "from math import pi\n__all__: list[str] = ['pi']",
+      "from decimal import Decimal\nclass Example:\n    Decimal = str\n    def make(self):\n        def f(x: 'Decimal'): return x\n        return f",
+      "from decimal import Decimal\nclass Example:\n    Decimal = str\n    value: Decimal"
+    ],
+    "lines_by_revision": {
+      "d6797be": [
+        [
+          2
+        ],
+        [
+          1
+        ],
+        [],
+        []
+      ],
+      "4587fcf": [
+        [],
+        [],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "8b833a8": [
+        [],
+        [],
+        [],
+        [
+          1
+        ]
+      ]
+    }
+  },
+  "report": {
+    "files": [
+      "全部",
+      "orders.py",
+      "levels.py"
+    ],
+    "severities": [
+      "全部",
+      "提示",
+      "警告",
+      "高风险"
+    ],
+    "browser_counts": [
+      [
+        8,
+        3,
+        4,
+        1
+      ],
+      [
+        6,
+        3,
+        2,
+        1
+      ],
+      [
+        2,
+        0,
+        2,
+        0
+      ]
+    ],
+    "delivery": "loopback HTTP with external resources disabled",
+    "web_demo_score": 24.17,
+    "matched_exports": [
+      "report.html",
+      "report.csv",
+      "report.json"
+    ]
+  }
+}

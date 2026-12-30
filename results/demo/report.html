@@ -10,6 +10,9 @@ h2{margin:30px 0 10px}summary{cursor:pointer;font-weight:600}pre{background:#122
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 .bar{height:8px;border-radius:6px;background:#10a38c;margin-bottom:10px}
 b{float:right}span{color:#ba5027}table{border-collapse:collapse;width:100%}td,th{padding:5px;border-bottom:1px solid #ddd;text-align:left}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.filters select{max-width:100%;padding:6px 10px;border:1px solid #dde4ea;border-radius:6px;background:white;color:inherit;font:inherit}
+[hidden]{display:none!important}
 @media print{details{break-inside:avoid}body{margin:0}}
 </style>
 <header><small>PYCODEINSPECTOR &nbsp; / &nbsp; 静态分析报告</small><h1>examples</h1>
@@ -29,31 +32,68 @@ R001　未使用局部变量<b>1</b>
 <div><h2>复杂度最高的函数</h2><section><table><tr><th>函数</th><th>行数</th><th>深度</th><th>复杂度</th></tr>
 <tr><td title="levels.py:2">label</td><td>53</td><td>1</td><td>18</td></tr><tr><td title="orders.py:4">collect_orders</td><td>10</td><td>5</td><td>6</td></tr><tr><td title="orders.py:15">normal_total</td><td>2</td><td>0</td><td>1</td></tr></table></section></div></div>
 <h2>问题明细</h2><p>展开查看源码和修改建议。检测结果需人工复核。</p>
-<details><summary>levels.py:2　R003 · 函数过长　<span>警告</span></summary>
+<section class="filters">
+<label for="file-filter">文件</label><select id="file-filter">
+<option value="">全部</option>
+<option value="levels.py">levels.py</option><option value="orders.py">orders.py</option>
+</select>
+<label for="severity-filter">级别</label><select id="severity-filter">
+<option value="">全部</option>
+<option value="提示">提示</option><option value="警告">警告</option><option value="高风险">高风险</option>
+</select>
+<output id="issue-count" aria-live="polite">显示 8 / 共 8 条</output>
+</section>
+<div id="issue-list">
+<details data-file="levels.py" data-severity="警告"><summary>levels.py:2　R003 · 函数过长　<span>警告</span></summary>
 <p>label 有 53 行，阈值为 50</p><pre>     1 | &#34;&#34;&#34;演示用例，观察多个连续分支与嵌套深度的区别。&#34;&#34;&#34;
 &gt;    2 | def label(points):
-     3 |     if points &gt;= 100:</pre>把独立步骤提取成小函数。</details><details><summary>levels.py:2　R006 · 圈复杂度过高　<span>警告</span></summary>
+     3 |     if points &gt;= 100:</pre>把独立步骤提取成小函数。</details><details data-file="levels.py" data-severity="警告"><summary>levels.py:2　R006 · 圈复杂度过高　<span>警告</span></summary>
 <p>label 有 18 点复杂度，阈值为 10</p><pre>     1 | &#34;&#34;&#34;演示用例，观察多个连续分支与嵌套深度的区别。&#34;&#34;&#34;
 &gt;    2 | def label(points):
-     3 |     if points &gt;= 100:</pre>分离分支逻辑，并为各路径补充测试。</details><details><summary>orders.py:2　R002 · 未使用导入　<span>提示</span></summary>
+     3 |     if points &gt;= 100:</pre>分离分支逻辑，并为各路径补充测试。</details><details data-file="orders.py" data-severity="提示"><summary>orders.py:2　R002 · 未使用导入　<span>提示</span></summary>
 <p>未发现对导入名 os 的引用</p><pre>     1 | &#34;&#34;&#34;演示用例，故意保留多种问题。&#34;&#34;&#34;
 &gt;    2 | import os
-     3 |</pre>检查公开导出及初始化副作用，再决定是否移除。</details><details><summary>orders.py:4　R004 · 参数过多　<span>提示</span></summary>
+     3 |</pre>检查公开导出及初始化副作用，再决定是否移除。</details><details data-file="orders.py" data-severity="提示"><summary>orders.py:4　R004 · 参数过多　<span>提示</span></summary>
 <p>collect_orders 有 6 个参数，阈值为 5</p><pre>     3 |
 &gt;    4 | def collect_orders(orders, user, region, minimum, status, results=[]):
-     5 |     debug = &#34;demo&#34;</pre>把共同描述一个对象的参数合并。</details><details><summary>orders.py:4　R005 · 嵌套过深　<span>警告</span></summary>
+     5 |     debug = &#34;demo&#34;</pre>把共同描述一个对象的参数合并。</details><details data-file="orders.py" data-severity="警告"><summary>orders.py:4　R005 · 嵌套过深　<span>警告</span></summary>
 <p>collect_orders 有 5 层嵌套，阈值为 4</p><pre>     3 |
 &gt;    4 | def collect_orders(orders, user, region, minimum, status, results=[]):
-     5 |     debug = &#34;demo&#34;</pre>先处理边界情况并提前返回。</details><details><summary>orders.py:4　R007 · 可变默认参数　<span>高风险</span></summary>
+     5 |     debug = &#34;demo&#34;</pre>先处理边界情况并提前返回。</details><details data-file="orders.py" data-severity="高风险"><summary>orders.py:4　R007 · 可变默认参数　<span>高风险</span></summary>
 <p>默认值可能在多次调用间共享</p><pre>     3 |
 &gt;    4 | def collect_orders(orders, user, region, minimum, status, results=[]):
-     5 |     debug = &#34;demo&#34;</pre>若需要每次创建新对象，可用 None 作默认值并在函数内初始化。</details><details><summary>orders.py:5　R001 · 未使用局部变量　<span>提示</span></summary>
+     5 |     debug = &#34;demo&#34;</pre>若需要每次创建新对象，可用 None 作默认值并在函数内初始化。</details><details data-file="orders.py" data-severity="提示"><summary>orders.py:5　R001 · 未使用局部变量　<span>提示</span></summary>
 <p>局部变量 debug 赋值后未读取</p><pre>     4 | def collect_orders(orders, user, region, minimum, status, results=[]):
 &gt;    5 |     debug = &#34;demo&#34;
-     6 |     for order in orders:</pre>检查是否漏用了结果，保留必要的函数调用。</details><details><summary>orders.py:13　R008 · 不可达代码　<span>警告</span></summary>
+     6 |     for order in orders:</pre>检查是否漏用了结果，保留必要的函数调用。</details><details data-file="orders.py" data-severity="警告"><summary>orders.py:13　R008 · 不可达代码　<span>警告</span></summary>
 <p>第 12 行开始的语句已终止此路径</p><pre>    12 |     return results
 &gt;   13 |     print(&#34;处理完毕&#34;)
     14 |</pre>检查退出条件或移除不可达语句。</details>
+</div>
+<p id="empty-results" hidden>无命中记录。</p>
+<script type="text/javascript">
+const fileFilter = document.getElementById('file-filter');
+const severityFilter = document.getElementById('severity-filter');
+const issues = document.querySelectorAll('#issue-list details');
+const count = document.getElementById('issue-count');
+const empty = document.getElementById('empty-results');
+
+function filterIssues() {
+    let visible = 0;
+    for (const issue of issues) {
+        const matchesFile = !fileFilter.value || issue.dataset.file === fileFilter.value;
+        const matchesSeverity = !severityFilter.value || issue.dataset.severity === severityFilter.value;
+        issue.hidden = !(matchesFile && matchesSeverity);
+        if (!issue.hidden) visible++;
+    }
+    count.textContent = `显示 ${visible} / 共 ${issues.length} 条`;
+    empty.hidden = visible !== 0;
+}
+
+fileFilter.addEventListener('change', filterIssues);
+severityFilter.addEventListener('change', filterIssues);
+filterIssues();
+</script>
 <h2>检测条件</h2><section>函数行数 50　参数 5　嵌套 4　复杂度 10，超过阈值时提示。
 <br>排除子目录名：未额外排除。实际跳过 0 个目录。
 <br>按每千行加权问题数 D 计算 100 / (1 + D / 100)。提示、警告、高风险的权重依次为 1、3、5。
