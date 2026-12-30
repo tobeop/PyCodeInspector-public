@@ -6,6 +6,7 @@ def check(tree, source, report, filename):
     # 编译器符号表决定名称绑定，AST 保留定义位置，二者通过作用域定位。
     root = symtable.symtable(source, filename, "exec")
     tables = {}
+    parents = {}
     used = {root: set()}
 
     def index(t):
@@ -17,6 +18,7 @@ def check(tree, source, report, filename):
                     used[root].add(sym.get_name())
         for child in t.get_children():
             tables[(child.get_name(), child.get_lineno())] = child
+            parents[child] = t
             reads.update(index(child))
         return {
             s.get_name()
@@ -27,9 +29,16 @@ def check(tree, source, report, filename):
     index(root)
 
     for n in tree.body:
-        if isinstance(n, ast.Assign) and any(
-            isinstance(x, ast.Name) and x.id == "__all__" for x in n.targets
-        ):
+        targets = (
+            n.targets
+            if isinstance(n, ast.Assign)
+            else [n.target]
+            if isinstance(n, ast.AnnAssign)
+            else []
+        )
+        if any(isinstance(x, ast.Name) and x.id == "__all__" for x in targets):
+            if n.value is None:
+                continue
             used[root].update(
                 c.value
                 for c in ast.walk(n.value)
@@ -52,6 +61,32 @@ def check(tree, source, report, filename):
                     continue
                 yield from annotation_names(nested, level + 1)
 
+    # 注解中的名称按照出现位置所在的作用域解析，而不是一律记到模块作用域。
+    def mark_used(scope, name):
+        current = scope
+        while current is not None:
+            if name in current.get_identifiers():
+                symbol = current.lookup(name)
+                if symbol.is_local() or current is root:
+                    used[current].add(name)
+                    return
+                if symbol.is_global():
+                    used[root].add(name)
+                    return
+            current = parents.get(current)
+        used[root].add(name)
+
+    def parameter_annotations(node):
+        args = node.args
+        for arg in (*args.posonlyargs, *args.args, *args.kwonlyargs):
+            if arg.annotation is not None:
+                yield arg.annotation
+        for arg in (args.vararg, args.kwarg):
+            if arg is not None and arg.annotation is not None:
+                yield arg.annotation
+        if node.returns is not None:
+            yield node.returns
+
     # 类型别名也可以通过赋值声明，例如 Alias = t.Union["X", int]。
     typing_modules = {"typing", "typing_extensions"}
     typing_names = set()
@@ -62,24 +97,6 @@ def check(tree, source, report, filename):
             )
         elif isinstance(stmt, ast.ImportFrom) and stmt.module in typing_modules:
             typing_names.update(a.asname or a.name for a in stmt.names)
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Assign) and isinstance(node.value, ast.Subscript):
-            base = node.value.value
-            typed = (
-                isinstance(base, ast.Attribute)
-                and isinstance(base.value, ast.Name)
-                and base.value.id in typing_modules
-                and base.attr not in {"Literal", "Annotated"}
-            )
-            if typed or (
-                isinstance(base, ast.Name)
-                and base.id in typing_names - {"Literal", "Annotated"}
-            ):
-                used[root].update(annotation_names(node.value.slice))
-        for field in ("annotation", "returns"):
-            expr = getattr(node, field, None)
-            if expr is not None:
-                used[root].update(annotation_names(expr))
 
     class Bindings(ast.NodeVisitor):
         def __init__(self):
@@ -88,14 +105,23 @@ def check(tree, source, report, filename):
             self.variables = {}
 
         def visit_FunctionDef(self, n):
+            for expr in parameter_annotations(n):
+                for name in annotation_names(expr):
+                    mark_used(self.scope, name)
+            self.visit_scope(n)
+
+        visit_AsyncFunctionDef = visit_FunctionDef
+
+        def visit_ClassDef(self, n):
+            self.visit_scope(n)
+
+        def visit_scope(self, n):
             old = self.scope
             self.scope = tables.get((n.name, n.lineno))
             if self.scope:
                 for stmt in n.body:
                     self.visit(stmt)
             self.scope = old
-
-        visit_AsyncFunctionDef = visit_ClassDef = visit_FunctionDef
 
         def visit_Import(self, n):
             if (
@@ -111,12 +137,29 @@ def check(tree, source, report, filename):
         visit_ImportFrom = visit_Import
 
         def visit_Assign(self, n):
+            if isinstance(n.value, ast.Subscript):
+                base = n.value.value
+                typed = (
+                    isinstance(base, ast.Attribute)
+                    and isinstance(base.value, ast.Name)
+                    and base.value.id in typing_modules
+                    and base.attr not in {"Literal", "Annotated"}
+                )
+                if typed or (
+                    isinstance(base, ast.Name)
+                    and base.id in typing_names - {"Literal", "Annotated"}
+                ):
+                    for name in annotation_names(n.value.slice):
+                        mark_used(self.scope, name)
             if self.scope.get_type() == "function":
                 for t in n.targets if isinstance(n, ast.Assign) else [n.target]:
                     if isinstance(t, ast.Name) and n.value and not t.id.startswith("_"):
                         self.variables.setdefault((self.scope, t.id), t)
 
-        visit_AnnAssign = visit_Assign
+        def visit_AnnAssign(self, n):
+            for name in annotation_names(n.annotation):
+                mark_used(self.scope, name)
+            self.visit_Assign(n)
 
         def visit_AugAssign(self, n):
             if isinstance(n.target, ast.Name):
