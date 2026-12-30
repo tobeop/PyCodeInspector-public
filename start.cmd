@@ -5,16 +5,21 @@ if not exist ".local" mkdir ".local"
 set "TEMP=%CD%\.local"
 set "TMP=%TEMP%"
 set "HOME=%TEMP%"
-set "USERPROFILE=%TEMP%"
 set "PIP_CACHE_DIR=%TEMP%\pip"
 set "PYTHONUTF8=1"
+set "PIP_DISABLE_PIP_VERSION_CHECK=1"
 if not exist ".venv\Scripts\python.exe" (
-    py -3.11 -m venv .venv
+    py -3.11 -B -m venv .venv
     if errorlevel 1 goto failed
 )
+set "USERPROFILE=%TEMP%"
 ".venv\Scripts\python.exe" -c "import streamlit, plotly, pandas, jinja2, pytest, radon, ruff" 2>nul
 if errorlevel 1 (
-    ".venv\Scripts\python.exe" -m pip install -r requirements.txt
+    if exist ".local\wheels\*.whl" (
+        ".venv\Scripts\python.exe" -m pip install --no-index --find-links ".local\wheels" -r requirements.txt
+    ) else (
+        ".venv\Scripts\python.exe" -m pip install -r requirements.txt
+    )
     if errorlevel 1 goto failed
 )
 echo Open http://127.0.0.1:8501

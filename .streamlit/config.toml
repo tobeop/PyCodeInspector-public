@@ -6,9 +6,24 @@ fileWatcherType = "none"
 [browser]
 gatherUsageStats = false
 
+[client]
+toolbarMode = "minimal"
+
 [theme]
-primaryColor = "#087F75"
+primaryColor = "#06786D"
 base = "light"
-backgroundColor = "#F6F8FA"
-secondaryBackgroundColor = "#EAF0F3"
-textColor = "#132F46"
+backgroundColor = "#F4F7F9"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#152D40"
+borderColor = "#DBE4E9"
+baseRadius = "0.7rem"
+buttonRadius = "0.55rem"
+showWidgetBorder = true
+
+[theme.sidebar]
+backgroundColor = "#112D3E"
+secondaryBackgroundColor = "#1C3B4C"
+textColor = "#F1F7FA"
+primaryColor = "#27B69B"
+borderColor = "#385361"
+showWidgetBorder = true

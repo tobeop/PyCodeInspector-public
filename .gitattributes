@@ -3,3 +3,5 @@
 *.cmd text eol=crlf
 *.md text eol=lf
 *.csv text eol=crlf
+results/demo/*.html text eol=lf
+results/demo/*.json text eol=lf

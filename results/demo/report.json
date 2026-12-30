@@ -14,8 +14,10 @@
       "R006",
       "R007",
       "R008"
-    ]
+    ],
+    "exclude_dirs": []
   },
+  "excluded_dirs": [],
   "files": [
     {
       "file": "levels.py",
@@ -141,6 +143,26 @@
     }
   ],
   "lines": 51,
-  "score": 20.32,
+  "score": 24.17,
+  "scoring": {
+    "counts": {
+      "提示": 3,
+      "警告": 4,
+      "高风险": 1
+    },
+    "weights": {
+      "提示": 1,
+      "警告": 3,
+      "高风险": 5
+    },
+    "raw_weight": 20,
+    "overlap": 4,
+    "weight": 16,
+    "density": 313.73,
+    "original_score": 20.32,
+    "score": 24.17,
+    "small_sample": true,
+    "partial": false
+  },
   "classes": 0
 }

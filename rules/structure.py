@@ -36,16 +36,18 @@ class Metrics(ast.NodeVisitor):
             self.generic_visit(node)
 
 
-def inspect(tree, cfg, report):
+def inspect(tree, cfg, report, *, nodes=None):
+    if nodes is None:
+        nodes = tuple(ast.walk(tree))
     metrics = []
     methods = {
         n
-        for c in ast.walk(tree)
+        for c in nodes
         if isinstance(c, ast.ClassDef)
         for n in c.body
         if isinstance(n, FUNCTION)
     }
-    for fn in ast.walk(tree):
+    for fn in nodes:
         if not isinstance(fn, FUNCTION):
             continue
         visitor = Metrics()

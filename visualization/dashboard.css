@@ -1,0 +1,62 @@
+/* 控件仍由 Streamlit 管理，配色与图表共用深蓝和青绿色。 */
+.block-container {max-width:1460px; padding:2.9rem 3.6% 3rem}
+header[data-testid="stHeader"] {background:transparent; height:2.8rem}
+[data-testid="stSidebarHeader"] {height:36px;min-height:36px;padding:4px 14px}
+[data-testid="stSidebarUserContent"] {padding-top:0;margin-top:-13px;padding-bottom:20px}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {color:#c4d7e2;font-size:.82rem}
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {gap:.75rem}
+[data-testid="stSidebar"] [data-testid="stTextInput"] input {font-size:.86rem}
+[data-testid="stSidebar"] button[kind="primary"] {background:#51dfbf; border-color:#51dfbf; color:#0b302f; min-height:2.75rem}
+[data-testid="stSidebar"] button[kind="primary"]:hover {background:#8aebd4}
+[data-testid="stSidebar"] button[kind="primary"] p {font-weight:700}
+[data-testid="stSidebar"] hr {margin:.45rem 0;border-color:#385361}
+[data-testid="stSidebar"] [data-testid="stNumberInput"] input {font-variant-numeric:tabular-nums}
+.brand,.headline,.status,.issue-head,.score-row,.summary-line {display:flex;align-items:center}
+.brand {gap:11px;padding:2px 0 17px;border-bottom:1px solid #385361;margin-bottom:5px}
+.brand .symbol {font:700 19px Consolas,monospace;letter-spacing:-1.5px;color:#112d3e;background:#51dfbf;padding:10px 7px;border-radius:11px}
+.brand strong {font-size:1.17rem;color:white;letter-spacing:-.4px}
+.brand small {display:block;color:#aec5d1;font-size:.76rem;margin-top:3px}
+.side-title {font-weight:650;font-size:1.03rem;color:#f2f6fa}
+.headline {justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:3px}
+.headline h1 {margin:0;padding:0;font-size:1.77rem;line-height:1.28;letter-spacing:-.8px}
+.location {color:#52697a;font-size:.87rem;margin-top:8px;overflow-wrap:anywhere}
+.status {gap:9px;font-size:.83rem;font-weight:550;color:#0E7161}
+.status:before {content:"";width:9px;height:9px;border-radius:10px;background:#10a486;box-shadow:0 0 0 4px #d8f2eb}
+.status.partial {color:#9d5100}
+.status.partial:before {background:#df8921;box-shadow:0 0 0 4px #fbe9cd}
+[data-testid="stMetric"] {border-radius:13px; border:1px solid #dce5e9; background:white; padding:14px 18px}
+[data-testid="stMetricLabel"] p {color:#516779;font-size:.87rem}
+[data-testid="stMetricValue"] {font-size:1.82rem;letter-spacing:-.6px;font-weight:650;font-variant-numeric:tabular-nums}
+.st-key-score [data-testid="stMetric"] {background:#076e66;border-color:#076e66}
+.st-key-score [data-testid="stMetricValue"],.st-key-score [data-testid="stMetricLabel"] p {color:white}
+[data-testid="stTabs"] [role="tablist"] {gap:1.6rem;margin-bottom:6px}
+[data-testid="stTabs"] [role="tab"] p {font-weight:600;font-size:.97rem}
+[data-testid="stTabs"] [role="tab"] {padding:0 1px 8px}
+[data-testid="stTabs"] [data-testid="stVerticalBlockBorderWrapper"],
+[data-testid="stTabs"] [data-testid="stVerticalBlock"][class*="st-key-panel"] {background:#fff}
+.panel-title {font-weight:670;font-size:1.03rem;letter-spacing:.1px;color:#183345}
+.panel-sub {font-size:.82rem;font-weight:400;color:#5a7180}
+.summary-line,.score-row {justify-content:space-between;gap:10px;flex-wrap:wrap}
+.score-row {font-size:1rem;border-top:1px solid #dce5e9;padding:12px 0}
+.score-row strong {font-weight:670;color:#0a6c64}
+.issue-head {gap:10px;flex-wrap:wrap;margin:0 0 8px}
+.issue-head strong {overflow-wrap:anywhere}
+.issue-head span {padding:3px 8px;border-radius:5px;font-size:.8rem;font-weight:650}
+.finding-code {font:14px/1.75 Consolas,"Microsoft YaHei",monospace;background:#102d3e;color:#eff8fb;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:10px;padding:13px 0;margin:8px 0}
+.finding-code div {padding:1px 14px;border-left:3px solid transparent}
+.finding-code .focus {border-left-color:#5de7c3;background:#1a4956;color:#fff}
+.recommend {font-size:.94rem;line-height:1.65;color:#234154;margin-top:12px}
+.recommend strong {color:#086d63;margin-right:10px}
+@media(max-width:900px){
+ .block-container {padding:3.1rem 1rem 2rem}
+ [data-testid="stMetric"] {padding:10px}
+ [data-testid="stMetricValue"] {font-size:1.5rem}
+ [data-testid="stTabs"] [role="tablist"] {gap:1rem}
+}
+@media(max-width:640px){
+ .headline h1 {font-size:1.45rem}
+ .st-key-numbers [data-testid="stColumn"] {flex:1 1 28%;min-width:85px}
+ .st-key-numbers [data-testid="stHorizontalBlock"] {gap:8px}
+ [data-testid="stTabs"] [role="tab"] p {font-size:.85rem}
+ [data-testid="stTabs"] [role="tablist"] {gap:.8rem}
+}

@@ -1,0 +1,336 @@
+{
+  "counts": {
+    "TP": 17,
+    "TN": 17,
+    "FN": 1,
+    "FP": 1
+  },
+  "precision": 0.9444444444444444,
+  "recall": 0.9444444444444444,
+  "cases": [
+    {
+      "id": 1,
+      "rule": "R001",
+      "label": "遗漏使用返回值",
+      "expected": true,
+      "actual": true,
+      "outcome": "TP",
+      "source": "def f():\n    result = work()\n    return 0"
+    },
+    {
+      "id": 2,
+      "rule": "R001",
+      "label": "带类型的局部赋值",
+      "expected": true,
+      "actual": true,
+      "outcome": "TP",
+      "source": "def f():\n    total: float = 0.0"
+    },
+    {
+      "id": 3,
+      "rule": "R001",
+      "label": "表达式读取",
+      "expected": false,
+      "actual": false,
+      "outcome": "TN",
+      "source": "def f():\n    n = 2\n    return n + 1"
+    },
+    {
+      "id": 4,
+      "rule": "R001",
+      "label": "闭包读取",
+      "expected": false,
+      "actual": false,
+      "outcome": "TN",
+      "source": "def f():\n    n = 2\n    return lambda: n"
+    },
+    {
+      "id": 5,
+      "rule": "R002",
+      "label": "只导入",
+      "expected": true,
+      "actual": true,
+      "outcome": "TP",
+      "source": "import json as js\nprint(1)"
+    },
+    {
+      "id": 6,
+      "rule": "R002",
+      "label": "未使用的成员",
+      "expected": true,
+      "actual": true,
+      "outcome": "TP",
+      "source": "from os import path\nprint('path')"
+    },
+    {
+      "id": 7,
+      "rule": "R002",
+      "label": "函数使用外部导入",
+      "expected": false,
+      "actual": false,
+      "outcome": "TN",
+      "source": "import sys\ndef f(): return sys.version"
+    },
+    {
+      "id": 8,
+      "rule": "R002",
+      "label": "公开导出",
+      "expected": false,
+      "actual": false,
+      "outcome": "TN",
+      "source": "from math import sqrt\n__all__ = ['sqrt']"
+    },
+    {
+      "id": 9,
+      "rule": "R003",
+      "label": "超过一行",
+      "expected": true,
+      "actual": true,
+      "outcome": "TP",
+      "source": "def f():\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n"
+    },
+    {
+      "id": 10,
+      "rule": "R003",
+      "label": "异步长函数",
+      "expected": true,
+      "actual": true,
+      "outcome": "TP",
+      "source": "async def f():\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n    await work()\n"
+    },
+    {
+      "id": 11,
+      "rule": "R003",
+      "label": "恰好五十行",
+      "expected": false,
+      "actual": false,
+      "outcome": "TN",
+      "source": "def f():\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n"
+    },
+    {
+      "id": 12,
+      "rule": "R003",
+      "label": "两个短函数",
+      "expected": false,
+      "actual": false,
+      "outcome": "TN",
+      "source": "def first():\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\ndef second():\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n    work()\n"
+    },
+    {
+      "id": 13,
+      "rule": "R004",
+      "label": "六个具名参数",
+      "expected": true,
+      "actual": true,
+      "outcome": "TP",
+      "source": "def f(a,b,c,d,e,f): pass"
+    },
+    {
+      "id": 14,
+      "rule": "R004",
+      "label": "关键字参数同样计数",
+      "expected": true,
+      "actual": true,
+      "outcome": "TP",
+      "source": "def f(a,b,c,*,d,e,f): pass"
+    },
+    {
+      "id": 15,
+      "rule": "R004",
+      "label": "方法接收者除外",
+      "expected": false,
+      "actual": false,
+      "outcome": "TN",
+      "source": "class C:\n    def f(self,a,b,c,d,e): pass"
+    },
+    {
+      "id": 16,
+      "rule": "R004",
+      "label": "五个参数",
+      "expected": false,
+      "actual": false,
+      "outcome": "TN",
+      "source": "def f(a,b,c,d,e): pass"
+    },
+    {
+      "id": 17,
+      "rule": "R005",
+      "label": "五层嵌套",
+      "expected": true,
+      "actual": true,
+      "outcome": "TP",
+      "source": "def f(x):\n    if x:\n        if x:\n            if x:\n                if x:\n                    if x:\n                        return x"
+    },
+    {
+      "id": 18,
+      "rule": "R005",
+      "label": "六层嵌套",
+      "expected": true,
+      "actual": true,
+      "outcome": "TP",
+      "source": "def f(x):\n    if x:\n        if x:\n            if x:\n                if x:\n                    if x:\n                        if x:\n                            return x"
+    },
+    {
+      "id": 19,
+      "rule": "R005",
+      "label": "恰好四层",
+      "expected": false,
+      "actual": false,
+      "outcome": "TN",
+      "source": "def f(x):\n    if x:\n        if x:\n            if x:\n                if x:\n                    return x"
+    },
+    {
+      "id": 20,
+      "rule": "R005",
+      "label": "多个同级分支",
+      "expected": false,
+      "actual": false,
+      "outcome": "TN",
+      "source": "def f(x):\n    if x: pass\n    elif x: pass\n    elif x: pass\n    elif x: pass\n    elif x: pass\n    elif x: pass\n"
+    },
+    {
+      "id": 21,
+      "rule": "R006",
+      "label": "十个判断",
+      "expected": true,
+      "actual": true,
+      "outcome": "TP",
+      "source": "def f(x):\n    if x: pass\n    if x: pass\n    if x: pass\n    if x: pass\n    if x: pass\n    if x: pass\n    if x: pass\n    if x: pass\n    if x: pass\n    if x: pass\n"
+    },
+    {
+      "id": 22,
+      "rule": "R006",
+      "label": "短路运算",
+      "expected": true,
+      "actual": true,
+      "outcome": "TP",
+      "source": "def f(x): return x and x and x and x and x and x and x and x and x and x and x"
+    },
+    {
+      "id": 23,
+      "rule": "R006",
+      "label": "复杂度恰好十",
+      "expected": false,
+      "actual": false,
+      "outcome": "TN",
+      "source": "def f(x):\n    if x: pass\n    if x: pass\n    if x: pass\n    if x: pass\n    if x: pass\n    if x: pass\n    if x: pass\n    if x: pass\n    if x: pass\n"
+    },
+    {
+      "id": 24,
+      "rule": "R006",
+      "label": "无判断",
+      "expected": false,
+      "actual": false,
+      "outcome": "TN",
+      "source": "def f(x): return x + 1"
+    },
+    {
+      "id": 25,
+      "rule": "R007",
+      "label": "共享列表",
+      "expected": true,
+      "actual": true,
+      "outcome": "TP",
+      "source": "def f(log=[]): log.append(1)"
+    },
+    {
+      "id": 26,
+      "rule": "R007",
+      "label": "关键字默认字典",
+      "expected": true,
+      "actual": true,
+      "outcome": "TP",
+      "source": "def f(*,cfg={}): return cfg"
+    },
+    {
+      "id": 27,
+      "rule": "R007",
+      "label": "不可变元组",
+      "expected": false,
+      "actual": false,
+      "outcome": "TN",
+      "source": "def f(items=(1,2)): return items"
+    },
+    {
+      "id": 28,
+      "rule": "R007",
+      "label": "调用时新建",
+      "expected": false,
+      "actual": false,
+      "outcome": "TN",
+      "source": "def f(x=None): return [] if x is None else x"
+    },
+    {
+      "id": 29,
+      "rule": "R008",
+      "label": "抛异常后继续",
+      "expected": true,
+      "actual": true,
+      "outcome": "TP",
+      "source": "def f():\n    raise ValueError\n    work()"
+    },
+    {
+      "id": 30,
+      "rule": "R008",
+      "label": "两分支都返回",
+      "expected": true,
+      "actual": true,
+      "outcome": "TP",
+      "source": "def f(x):\n    if x: return x\n    else: return 0\n    work()"
+    },
+    {
+      "id": 31,
+      "rule": "R008",
+      "label": "只有单侧退出",
+      "expected": false,
+      "actual": false,
+      "outcome": "TN",
+      "source": "def f(x):\n    if x: return x\n    work()"
+    },
+    {
+      "id": 32,
+      "rule": "R008",
+      "label": "循环结束后执行",
+      "expected": false,
+      "actual": false,
+      "outcome": "TN",
+      "source": "for x in xs:\n    break\nprint('done')"
+    },
+    {
+      "id": 33,
+      "rule": "R001",
+      "label": "解包时 y 未读取",
+      "expected": true,
+      "actual": false,
+      "outcome": "FN",
+      "source": "def f(pair):\n    x, y = pair\n    return x"
+    },
+    {
+      "id": 34,
+      "rule": "R002",
+      "label": "通过全局字典读取导入",
+      "expected": false,
+      "actual": true,
+      "outcome": "FP",
+      "source": "import math\nprint(globals()['math'].pi)"
+    },
+    {
+      "id": 35,
+      "rule": "R007",
+      "label": "同名函数实际返回元组",
+      "expected": false,
+      "actual": false,
+      "outcome": "TN",
+      "source": "def list(): return ()\ndef f(x=list()): return x"
+    },
+    {
+      "id": 36,
+      "rule": "R008",
+      "label": "执行清理后仍必然退出",
+      "expected": true,
+      "actual": true,
+      "outcome": "TP",
+      "source": "def f():\n    try: return 1\n    finally: clean()\n    work()"
+    }
+  ]
+}

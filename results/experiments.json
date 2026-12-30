@@ -1,0 +1,165 @@
+{
+  "scope": {
+    "requests": {
+      "default": {
+        "files": 36,
+        "lines": 8584,
+        "issues": 106,
+        "errors": 0,
+        "excluded_dirs": []
+      },
+      "tests": {
+        "files": 21,
+        "lines": 4580,
+        "issues": 100,
+        "errors": 0,
+        "excluded_dirs": [
+          "tests"
+        ]
+      },
+      "docs": {
+        "files": 34,
+        "lines": 8439,
+        "issues": 106,
+        "errors": 0,
+        "excluded_dirs": [
+          "docs"
+        ]
+      },
+      "tests+docs": {
+        "files": 19,
+        "lines": 4435,
+        "issues": 100,
+        "errors": 0,
+        "excluded_dirs": [
+          "docs",
+          "tests"
+        ]
+      }
+    },
+    "flask": {
+      "default": {
+        "files": 83,
+        "lines": 13602,
+        "issues": 56,
+        "errors": 0,
+        "excluded_dirs": []
+      },
+      "tests": {
+        "files": 35,
+        "lines": 7794,
+        "issues": 42,
+        "errors": 0,
+        "excluded_dirs": [
+          "examples/javascript/tests",
+          "examples/tutorial/tests",
+          "tests"
+        ]
+      },
+      "docs": {
+        "files": 82,
+        "lines": 13525,
+        "issues": 55,
+        "errors": 0,
+        "excluded_dirs": [
+          "docs"
+        ]
+      },
+      "tests+docs": {
+        "files": 34,
+        "lines": 7717,
+        "issues": 41,
+        "errors": 0,
+        "excluded_dirs": [
+          "docs",
+          "examples/javascript/tests",
+          "examples/tutorial/tests",
+          "tests"
+        ]
+      }
+    },
+    "click": {
+      "default": {
+        "files": 70,
+        "lines": 14067,
+        "issues": 75,
+        "errors": 0,
+        "excluded_dirs": []
+      },
+      "tests": {
+        "files": 41,
+        "lines": 9158,
+        "issues": 68,
+        "errors": 0,
+        "excluded_dirs": [
+          "tests"
+        ]
+      },
+      "docs": {
+        "files": 69,
+        "lines": 14021,
+        "issues": 75,
+        "errors": 0,
+        "excluded_dirs": [
+          "docs"
+        ]
+      },
+      "tests+docs": {
+        "files": 40,
+        "lines": 9112,
+        "issues": 68,
+        "errors": 0,
+        "excluded_dirs": [
+          "docs",
+          "tests"
+        ]
+      }
+    }
+  },
+  "performance": {
+    "base": "51eeb686348ef7f0ad2124f6d3d5a143f89a574e",
+    "python": "3.11.4",
+    "platform": "Windows",
+    "rounds": 7,
+    "files": 189,
+    "functions": 3360,
+    "issues": 237,
+    "lines": 36253,
+    "seconds": {
+      "before": [
+        1.9396188000027905,
+        2.078082500003802,
+        2.067246200000227,
+        1.961093099998834,
+        2.1179756999990786,
+        1.973372799999197,
+        2.1604528999960166
+      ],
+      "new": [
+        1.5324681999991299,
+        1.5704669000042486,
+        1.7771199999988312,
+        1.5554873000000953,
+        1.5651212000011583,
+        1.548745100000815,
+        1.5375299000006635
+      ],
+      "repeat": [
+        0.04930739999690559,
+        0.05212310000206344,
+        0.053924299994832836,
+        0.05460210000455845,
+        0.047210000004270114,
+        0.04911259999789763,
+        0.04784520000248449
+      ]
+    },
+    "median_seconds": {
+      "before": 2.067246200000227,
+      "new": 1.5554873000000953,
+      "repeat": 0.04930739999690559
+    },
+    "time_reduction_pct": 24.76,
+    "equivalent_findings": true
+  }
+}
