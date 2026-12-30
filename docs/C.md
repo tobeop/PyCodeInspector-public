@@ -8,7 +8,8 @@
 
 两个工具都从 1 开始，但累加的 AST 节点不同。
 
-- **本项目 `rules/structure.py` 的 `Metrics.visit`**：`ast.If`（`elif` 在 AST 中也是同层的 `ast.If`）、`ast.For` / `ast.AsyncFor` / `ast.While`、`ast.ExceptHandler` 各加 1；`ast.BoolOp` 加“操作数个数减 1”。`Assert`、各类推导式、`IfExp`（三元条件表达式）都不加复杂度；嵌套函数、Lambda 和类也不并入当前函数。
+- **本项目的计数方法**　`rules/structure.py` 中的 `Metrics.visit` 对每个 `ast.If`、`ast.For`、`ast.AsyncFor`、`ast.While`、`ast.ExceptHandler` 加 1，对 `ast.BoolOp` 加上操作数个数减 1。断言、推导式生成器和三元表达式本身不加分。内层函数、Lambda 和类单独处理。
+- **区分 AST 层级与计量规则**　Python 将 `elif` 表示为前一个 `ast.If` 的 `orelse` 列表中的另一个 `ast.If`。本项目按两个判断分别增加复杂度，计算最大嵌套深度时才把同列的 `elif` 视作同层。例如，只有一个 `if`、一个 `elif` 和一个 `else` 的简单函数，复杂度为 3，最大嵌套深度为 1。
 - **Radon 6.0.1 的 `ComplexityVisitor`**：`If` 和 `IfExp` 各加 1；每个推导式生成器（`comprehension`）加“其 `if` 过滤条件个数加 1”；`Assert` 默认加 1（`no_assert=True` 时不计）；`BoolOp`、循环等也会计数。
 
 本任务只复核两者不一致的三个指定函数，不逐个分析 `results/benchmark.json` 中的全部 112 个差异。
@@ -42,7 +43,7 @@
 
 - 函数内有 4 个 `ast.If` 节点（含 L80 的 `elif`）和 5 个 `ast.Assert` 节点，没有循环、布尔运算、推导式或三元表达式。
 - 本项目：`1 + 4 = 5`。Radon：`1 + 4 + 5 = 10`。差值正好是 5 个 `assert`，不是 `elif` 或布尔运算造成。
-- Radon 默认把 `assert` 当作一个决策点；本项目的复杂度口径只看会改变控制流的结构，且 `assert` 在 `-O` 优化模式下会被移除，因此本轮保留本项目口径并记录差异。
+- 在这个函数里，L80 的 `elif` 是 L75 的 `If.orelse` 中的子节点。五条 `assert` 是否计入取决于静态分析工具的规则，复核结果见第 5 节。
 
 ### 2.2 Flask 3.1.0 · `TagTuple.to_json`
 
@@ -112,7 +113,7 @@ click [['shell_completion.py', 375, 'format_completion', 1, 2]]
 
 三个案例都能解释：Requests 的差值 5 来自 5 个 `assert`；Flask 的差值 1 来自 1 个列表推导式生成器；Click 的差值 1 来自 1 个三元条件表达式。本项目的 `R006` 复杂度是简化的控制流计数，不是 Radon 圈复杂度的完整复刻；两种口径不同本身不代表计算错误，报告和实验对比时必须明确说明。
 
-- **Requests**：不建议把 `assert` 纳入本项目复杂度。`assert` 可被 `-O` 移除，把它作为控制流分支会让同一段代码在不同优化模式下得到不同结构指标；保留当前口径并在对照表中解释即可。
+- **Requests**　保留原有计数规则以便与既有数据对照。Python 的 `-O` 会影响断言的运行时执行。本次集成复核在 Python 3.11.4 和 Radon 6.0.1 上分别用普通模式及 `python -O` 解析相同源码，两次均观察到 5 个 `ast.Assert` 节点，本项目与 Radon 默认值均分别为 5 和 10。仅将 Radon 参数改为 `no_assert=True` 时，两次 Radon 结果才都变为 5。
 - **Flask**：本轮不建议调整推导式计数。虽然 Radon 把每个推导式生成器及过滤条件都算作决策点，本项目当前把推导式视为表达式；若改为计入，会普遍影响含推导式的函数，而不是只影响这一处。
 - **Click**：本轮也不调整，但三元表达式确实会产生两个取值路径，是三者中最值得在后续统一口径时优先评估的结构。若组长决定改成 Radon 风格，需要明确规则并重跑全组基准，不能只改一个案例。
 
