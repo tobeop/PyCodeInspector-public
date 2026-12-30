@@ -55,3 +55,51 @@ def test_closure_read_marks_outer_variable_used():
         "    return inner\n"
     )
     assert lines(source, "R001") == []
+
+
+def test_method_nested_annotation_skips_class_attribute():
+    source = (
+        "from decimal import Decimal\n"
+        "class Example:\n"
+        "    Decimal = str\n"
+        "    def make(self):\n"
+        "        def f(x: 'Decimal'): return x\n"
+        "        return f\n"
+    )
+    assert lines(source, "R002") == []
+
+
+def test_annotation_in_class_body_keeps_class_binding():
+    source = (
+        "from decimal import Decimal\n"
+        "class Example:\n"
+        "    Decimal = str\n"
+        "    value: Decimal\n"
+    )
+    assert lines(source, "R002") == [1]
+
+
+def test_method_annotation_finds_enclosing_function_before_module():
+    source = (
+        "from decimal import Decimal as T\n"
+        "def outer():\n"
+        "    from pathlib import Path as T\n"
+        "    class Example:\n"
+        "        T = str\n"
+        "        def make(self):\n"
+        "            def f() -> 'T': return None\n"
+        "            return f\n"
+        "    return Example\n"
+    )
+    assert lines(source, "R002") == [1]
+
+
+def test_annotated_type_alias_resolves_import_in_its_function():
+    source = (
+        "import typing as t\n"
+        "def make_alias():\n"
+        "    from pathlib import Path\n"
+        "    Alias: t.TypeAlias = t.Union['Path', str]\n"
+        "    return Alias\n"
+    )
+    assert lines(source, "R002") == []
