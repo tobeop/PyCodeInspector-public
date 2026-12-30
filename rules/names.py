@@ -2,7 +2,7 @@ import ast
 import symtable
 
 
-def check(tree, source, report, filename):
+def check(tree, source, report, filename, *, nodes=None):
     # 编译器符号表决定名称绑定，AST 保留定义位置，二者通过作用域定位。
     root = symtable.symtable(source, filename, "exec")
     tables = {}
@@ -61,10 +61,14 @@ def check(tree, source, report, filename):
                     continue
                 yield from annotation_names(nested, level + 1)
 
-    # 注解中的名称按照出现位置所在的作用域解析，而不是一律记到模块作用域。
+    # 从注解出现的作用域向外查找。
     def mark_used(scope, name):
         current = scope
         while current is not None:
+            # 类体内的注解可以使用当前类名空间，方法内部的查找则跳过外层类。
+            if current is not scope and current.get_type() == "class":
+                current = parents.get(current)
+                continue
             if name in current.get_identifiers():
                 symbol = current.lookup(name)
                 if symbol.is_local() or current is root:
@@ -87,7 +91,24 @@ def check(tree, source, report, filename):
         if node.returns is not None:
             yield node.returns
 
-    # 类型别名也可以通过赋值声明，例如 Alias = t.Union["X", int]。
+    # 先找出赋值中的注解和类型别名，访问赋值语句时再按它的作用域解析名称。
+    def alias_annotations(value):
+        if not isinstance(value, ast.Subscript):
+            return
+        base = value.value
+        typed = (
+            isinstance(base, ast.Attribute)
+            and isinstance(base.value, ast.Name)
+            and base.value.id in typing_modules
+            and base.attr not in {"Literal", "Annotated"}
+        )
+        if typed or (
+            isinstance(base, ast.Name)
+            and base.id in typing_names - {"Literal", "Annotated"}
+        ):
+            yield value.slice
+
+    assignment_hints = {}
     typing_modules = {"typing", "typing_extensions"}
     typing_names = set()
     for stmt in tree.body:
@@ -97,6 +118,11 @@ def check(tree, source, report, filename):
             )
         elif isinstance(stmt, ast.ImportFrom) and stmt.module in typing_modules:
             typing_names.update(a.asname or a.name for a in stmt.names)
+    for node in nodes if nodes is not None else ast.walk(tree):
+        if isinstance(node, ast.Assign) and isinstance(node.value, ast.Subscript):
+            assignment_hints[node] = tuple(alias_annotations(node.value))
+        elif isinstance(node, ast.AnnAssign):
+            assignment_hints[node] = (node.annotation, *alias_annotations(node.value))
 
     class Bindings(ast.NodeVisitor):
         def __init__(self):
@@ -137,29 +163,15 @@ def check(tree, source, report, filename):
         visit_ImportFrom = visit_Import
 
         def visit_Assign(self, n):
-            if isinstance(n.value, ast.Subscript):
-                base = n.value.value
-                typed = (
-                    isinstance(base, ast.Attribute)
-                    and isinstance(base.value, ast.Name)
-                    and base.value.id in typing_modules
-                    and base.attr not in {"Literal", "Annotated"}
-                )
-                if typed or (
-                    isinstance(base, ast.Name)
-                    and base.id in typing_names - {"Literal", "Annotated"}
-                ):
-                    for name in annotation_names(n.value.slice):
-                        mark_used(self.scope, name)
+            for expr in assignment_hints.get(n, ()):
+                for name in annotation_names(expr):
+                    mark_used(self.scope, name)
             if self.scope.get_type() == "function":
                 for t in n.targets if isinstance(n, ast.Assign) else [n.target]:
                     if isinstance(t, ast.Name) and n.value and not t.id.startswith("_"):
                         self.variables.setdefault((self.scope, t.id), t)
 
-        def visit_AnnAssign(self, n):
-            for name in annotation_names(n.annotation):
-                mark_used(self.scope, name)
-            self.visit_Assign(n)
+        visit_AnnAssign = visit_Assign
 
         def visit_AugAssign(self, n):
             if isinstance(n.target, ast.Name):
