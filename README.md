@@ -16,7 +16,7 @@
 4. 在「评分与导出」查看逐条计权 20.32 分和按函数合并后的 24.17 分。下载的 HTML、CSV 和 JSON 包含全部问题。HTML 和 JSON 含部分源码，分享前请先检查。
 5. 在左侧换成本机路径，点击「开始分析」。再次分析同一份源码时会显示复用数量。切换选项后，重新分析才会更新报告。
 
-无法启动网页时，可直接下载并打开 [离线演示报告](results/demo/report.html)。[CSV 清单](results/demo/report.csv) 和 [JSON 数据](results/demo/report.json) 来自同一次扫描。
+可下载并用浏览器打开 [离线演示报告](results/demo/report.html)。在「问题明细」中选择 orders.py 与「警告」应显示 2 条，选择 levels.py 与「高风险」应为 0 条，全部恢复后为 8 条。[CSV 清单](results/demo/report.csv) 和 [JSON 数据](results/demo/report.json) 来自同一次扫描。
 
 ## 扫描与评分约定
 
@@ -45,10 +45,10 @@
 
 | 入口 | 本轮结果与解释 |
 |---|---|
-| Pytest | 94 项自动化测试通过，覆盖规则、扫描、评分、复用和网页 |
+| Pytest | 主分支 [111 项自动化测试](results/integration.json) 全部通过，覆盖规则、扫描、评分、复用、网页和离线报告 |
 | [validation.py](validation.py) | [36 个定向样例](results/cases.json) 中 1 个误报、1 个漏报。参与调试的样例不能代表实际项目准确率 |
 | [benchmark.py](benchmark.py) | [三个源码包](results/benchmark.json) 共 58 个文件、207 条告警。与 Ruff 对照行号，与 Radon 对照函数数值 |
-| [experiments.py](experiments.py) | [三仓库范围与性能](results/experiments.json) 共 189 个文件。对照 7323b8e 的七轮耗时与结果一致性 |
+| [experiments.py](experiments.py) | [三仓库范围与性能](results/experiments.json) 共 189 个文件。相对 7323b8e，七轮首次扫描耗时中位数由 1.740 秒降至 1.279 秒 |
 
 validation.py 和 benchmark.py 分别重写 results/cases.json 和 results/benchmark.json。后两个仓库实验首次运行需要联网下载公开源代码，压缩包只用于读取 .py 文件。性能对照另需本仓库的完整 Git 历史和 Git 命令，代码压缩包不包含 .git。离线演示可直接使用已保存的实验结果。
 

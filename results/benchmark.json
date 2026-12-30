@@ -30,7 +30,7 @@
       "small_sample": false,
       "partial": false
     },
-    "seconds": 0.1483,
+    "seconds": 0.1358,
     "by_rule": {
       "R001": 0,
       "R002": 66,
@@ -291,7 +291,7 @@
       "small_sample": false,
       "partial": false
     },
-    "seconds": 0.2087,
+    "seconds": 0.1995,
     "by_rule": {
       "R001": 0,
       "R002": 2,
@@ -552,7 +552,7 @@
       "small_sample": false,
       "partial": false
     },
-    "seconds": 0.3112,
+    "seconds": 0.2561,
     "by_rule": {
       "R001": 0,
       "R002": 0,
