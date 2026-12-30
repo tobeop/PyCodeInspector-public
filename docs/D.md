@@ -9,7 +9,7 @@
 
 ## 2. 演示项目验证
 
-基础分支为 `main`，起始提交为 `d6797be`，开发分支为 `feat/report`。使用 Windows、Python 3.11.4 和任务书指定依赖，在修改前后分别生成报告。
+基础分支为 `main`，起始提交为 `dc012d4`，开发分支为 `feat/report`。使用 Windows、Python 3.11.4 和任务书指定依赖，在修改前后分别生成报告。
 
 ```powershell
 .\.venv\Scripts\python.exe main.py examples -o reports/before

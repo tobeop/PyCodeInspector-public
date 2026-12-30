@@ -1,6 +1,6 @@
 # 组员 C · 圈复杂度对照实验
 
-- 分支：`feat/metrics`（远端已有该分支，与 `main` 同起点提交 `d6797be`）
+- 分支：`feat/metrics`（远端已有该分支，与 `main` 同起点提交 `dc012d4`）
 - 修改范围：新增 `tests/test_complexity.py`、`docs/C.md`；未修改 `rules/structure.py` 和 `results/benchmark.json`
 - 本机环境：Windows、Python 3.11.18、pytest 9.2.0、radon 6.0.1、ruff 0.17.8；依赖按 `requirements.txt` 安装。起始报告记录的环境为 Python 3.11.4，依赖版本相同。
 
