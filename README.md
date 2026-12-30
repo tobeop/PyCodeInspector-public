@@ -48,8 +48,8 @@
 | Pytest | 主分支 [111 项自动化测试](results/integration.json) 全部通过，覆盖规则、扫描、评分、复用、网页和离线报告 |
 | [validation.py](validation.py) | [36 个定向样例](results/cases.json) 中 1 个误报、1 个漏报。参与调试的样例不能代表实际项目准确率 |
 | [benchmark.py](benchmark.py) | [三个源码包](results/benchmark.json) 共 58 个文件、207 条告警。与 Ruff 对照行号，与 Radon 对照函数数值 |
-| [experiments.py](experiments.py) | [三仓库范围与性能](results/experiments.json) 共 189 个文件。相对 7323b8e，七轮首次扫描耗时中位数由 1.740 秒降至 1.279 秒 |
+| [experiments.py](experiments.py) | [三仓库范围与性能](results/experiments.json) 共 189 个文件。相对 51eeb68，七轮首次扫描耗时中位数由 1.740 秒降至 1.279 秒 |
 
 validation.py 和 benchmark.py 分别重写 results/cases.json 和 results/benchmark.json。后两个仓库实验首次运行需要联网下载公开源代码，压缩包只用于读取 .py 文件。性能对照另需本仓库的完整 Git 历史和 Git 命令，代码压缩包不包含 .git。离线演示可直接使用已保存的实验结果。
 
-当前版本对解包赋值、动态字典访问和复杂控制流仍有局限。告警需要人工复核。项目仓库是私有课程仓库，团队未指定对外发布许可证。
+当前版本对解包赋值、动态字典访问和复杂控制流仍有局限。告警需要人工复核。本仓库公开展示课程项目，团队尚未指定对外发布许可证。

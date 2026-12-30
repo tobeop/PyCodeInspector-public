@@ -4,7 +4,7 @@
 
 PyCodeInspector
 
-[项目仓库](https://github.com/tobeop/PyCodeInspector/tree/main)
+[项目仓库](https://github.com/tobeop/PyCodeInspector-public)
 
 本版本省略个人信息，正式提交版在封面列出四位成员。
 
@@ -265,7 +265,7 @@ validation.py 为每条规则设置两个应报警样例和两个不应报警样
 | 修正前 | 16 | 16 | 2 | 2 | 88.89% | 88.89% |
 | 修正后 | 17 | 17 | 1 | 1 | 94.44% | 94.44% |
 
-表 6-2　修正前的记录见提交 81cff0b，主分支复跑结果与 7cda0b1 一致
+表 6-2　修正前的记录见提交 413a40f，主分支复跑结果与 3fccb54 一致
 
 精确率等于真阳性数除以全部预测阳性数，召回率等于真阳性数除以全部实际阳性数。本次修正后两者的分母恰好都是 18。样例参与了规则调试，且数量小、类别均衡。94.44% 仅描述这组定向样例，不能作为独立测试集或真实项目的整体准确率。
 
@@ -330,7 +330,7 @@ Requests 中 66 条导入告警只对应 53 个位置。位置相同不能证明
 | 方法内层函数引用同名模块导入 | 无 | 第 1 行 | 无 | 无 |
 | 类体注解直接引用同名类属性 | 无 | 第 1 行 | 第 1 行 | 第 1 行 |
 
-表 6-6　三个版本依次为 d6797be、4587fcf 和 8b833a8
+表 6-6　三个版本依次为 dc012d4、35a6bd1 和 b1a0b6b
 
 ### 类属性为什么会影响判断
 
@@ -439,7 +439,7 @@ Flask 默认扫描到 83 个文件。同时排除两个名称后，实际跳过�
 
 ### 6.7 扫描性能与结果一致性
 
-以 7323b8e 为对照，以整合后的 8b833a8 为实验版本，使用相同解释器和相同的 189 个文件，在独立进程中交替运行两个版本。每轮都在新版首次分析后立即用同一缓存再次扫描。计时仅覆盖 scan 调用，不含下载、启动进程、网页渲染和报告导出。首次扫描指尚无本应用的会话缓存，未清空操作系统磁盘缓存。
+以 51eeb68 为对照，以整合后的 b1a0b6b 为实验版本，使用相同解释器和相同的 189 个文件，在独立进程中交替运行两个版本。每轮都在新版首次分析后立即用同一缓存再次扫描。计时仅覆盖 scan 调用，不含下载、启动进程、网页渲染和报告导出。首次扫描指尚无本应用的会话缓存，未清空操作系统磁盘缓存。
 
 ![图 6-2　同一批源码在七轮交替实验中的扫描用时](figures/timing.png)
 
@@ -523,7 +523,7 @@ Flask 默认扫描到 83 个文件。同时排除两个名称后，实际跳过�
 
 ### 复现实验数据
 
-[项目仓库](https://github.com/tobeop/PyCodeInspector/tree/main) 的 results 目录中，cases.json 对应定向样例，benchmark.json 包含包级对照，experiments.json 记录目录范围和七轮计时。integration.json 汇总自动化测试、作用域复核、两种优化模式和浏览器检查。
+[项目仓库](https://github.com/tobeop/PyCodeInspector-public) 的 results 目录中，cases.json 对应定向样例，benchmark.json 包含包级对照，experiments.json 记录目录范围和七轮计时。integration.json 汇总自动化测试、作用域复核、两种优化模式和浏览器检查。
 
 ---
 
@@ -531,25 +531,25 @@ Flask 默认扫描到 83 个文件。同时排除两个名称后，实际跳过�
 
 ### A.1 分工及提交记录
 
-四个功能分支从同一起点 d6797be 开发，最终使用保留原提交历史的方式合入 main。封面角色与下表中的 A、B、C、D 对应。表内的提交号标识被整合的工作版本，PR 链接可查看实际修改范围。
+四个功能分支均从 dc012d4 开始开发，合入 main 时保留各自的提交记录。表中 A、B、C、D 与封面角色对应。点击提交号可查看该次修改，点击“合并”可查看对应分支合入主线的记录。
 
-| 成员 | 分支 | 主要工作与验收依据 | 提交或 PR |
+| 成员 | 分支 | 主要工作与验收依据 | 提交与合并 |
 |---|---|---|---|
-| A 组长 | feat/scan | 扫描范围、缓存、计分、网页、系统整合、实验及论文 | [245620d](https://github.com/tobeop/PyCodeInspector/commit/245620dcb2e3d14105a941a60cd97bb6faebd6ff) |
-| B | feat/names | 局部导入、字符串注解和公开导出，初次提交含 6 项测试 | [4587fcf](https://github.com/tobeop/PyCodeInspector/commit/4587fcf2ff083152b292512166dc30bcb6fdfc30) · [PR #2](https://github.com/tobeop/PyCodeInspector/pull/2) |
-| C | feat/metrics | 三个真实函数的差异分析及 4 项最小样例测试 | [d71eb7f](https://github.com/tobeop/PyCodeInspector/commit/d71eb7f5fde024c2ee417cf66ef1e8d916e63a29) · [PR #1](https://github.com/tobeop/PyCodeInspector/pull/1) |
-| D | feat/report | 离线报告筛选、结果计数、空结果处理及 3 项测试 | [3b38546](https://github.com/tobeop/PyCodeInspector/commit/3b3854619dc9b7139d89340bcb5598372ffaf946) · [PR #3](https://github.com/tobeop/PyCodeInspector/pull/3) |
+| A 组长 | feat/scan | 扫描范围、缓存、计分、网页、系统整合、实验及论文 | [6d106d9](https://github.com/tobeop/PyCodeInspector-public/commit/6d106d98b6eb736cd8cc593a055c285f10aecf5e) · [合并](https://github.com/tobeop/PyCodeInspector-public/commit/6d9debcf6c5bbac5fe23f044628b7efb3989f60a) |
+| B | feat/names | 局部导入、字符串注解和公开导出，初次提交含 6 项测试 | [35a6bd1](https://github.com/tobeop/PyCodeInspector-public/commit/35a6bd1ebb06ce1de465a1a0d5b23770e00c33ee) · [合并](https://github.com/tobeop/PyCodeInspector-public/commit/7b3fb5a77e33e32faa8bf4f71d6f8bef4a47dc05) |
+| C | feat/metrics | 三个真实函数的差异分析及 4 项最小样例测试 | [b0c211d](https://github.com/tobeop/PyCodeInspector-public/commit/b0c211dfff6204dc4648d4b519e49715417526a7) · [合并](https://github.com/tobeop/PyCodeInspector-public/commit/98d470112442f14d393d0ef7ab5a5fff3ec3e736) |
+| D | feat/report | 离线报告筛选、结果计数、空结果处理及 3 项测试 | [b685db1](https://github.com/tobeop/PyCodeInspector-public/commit/b685db1de4f7a23256e744758b34a29328a7a4c6) · [合并](https://github.com/tobeop/PyCodeInspector-public/commit/849196f93110ed21c2bc0ce30a902c88474ef40f) |
 
 表 A-1　四个分支的实现和贡献记录
 
 ### A.2 集成复核
 
-组长复核 B 的代码时发现跨类查找的误报，借助 Codex 在独立提交 276535f 中修正并补充 4 项测试，同时保留共享节点接口。整合 C 的实验后，又用提交 8b833a8 修订了 elif 的语法树层级和断言的计量说明。D 的筛选模块保留了主程序的计分解释与目录范围显示。
+组长复核 B 的代码时发现跨类查找的误报，借助 Codex 在独立提交 2f49965 中修正并补充 4 项测试，同时保留共享节点接口。整合 C 的实验后，又用提交 b1a0b6b 修订了 elif 的语法树层级和断言的计量说明。D 的筛选模块保留了主程序的计分解释与目录范围显示。
 
 初始版本有 57 项测试。A 分支增至 94 项，B、C、D 分别再引入 10、4、3 项，最终共 111 项。成员独立测试中包含相同的基线用例，不能把各分支的全量测试数直接相加。
 
 ### A.3 运行与复查
 
-在项目根目录运行 python -m pytest -q 可复查自动化用例。使用 python main.py examples -o reports/demo 生成三种格式的演示报告。复跑性能实验需要包含 7323b8e 的 Git 历史，具体命令和依赖版本见 README.md。
+在项目根目录运行 python -m pytest -q 可复查自动化用例。使用 python main.py examples -o reports/demo 生成三种格式的演示报告。复跑性能实验需要包含 51eeb68 的 Git 历史，具体命令和依赖版本见 README.md。
 
-项目使用 Codex 辅助编程、运行测试及整理文稿。仓库保留原作者及辅助生成的提交记录，方便按实际改动复核。
+项目使用 Codex 辅助编程、测试和整理文稿。组长部分的 Git 作者字段改为 tobeop，提交者仍为 Codex。三位组员保留各自的署名。

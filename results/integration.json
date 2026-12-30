@@ -1,5 +1,5 @@
 {
-  "code": "8b833a819b4910644dbd4a9c4eb9253b2a16eb7d",
+  "code": "b1a0b6bbb7604236b1f96397ef71096fa867d281",
   "python": "3.11.4",
   "dependencies": {
     "streamlit": "1.69.0",
@@ -126,7 +126,7 @@
       "from decimal import Decimal\nclass Example:\n    Decimal = str\n    value: Decimal"
     ],
     "lines_by_revision": {
-      "d6797be": [
+      "dc012d4": [
         [
           2
         ],
@@ -136,7 +136,7 @@
         [],
         []
       ],
-      "4587fcf": [
+      "35a6bd1": [
         [],
         [],
         [
@@ -146,7 +146,7 @@
           1
         ]
       ],
-      "8b833a8": [
+      "b1a0b6b": [
         [],
         [],
         [],
